@@ -1,0 +1,60 @@
+    <section id="integracion" class="section section--white" aria-labelledby="integration-heading">
+      <div class="container">
+        <div class="section__header fade-up">
+          <span class="badge badge--brand">Integración</span>
+          <h2 id="integration-heading" class="section__title">Implementación de soluciones en tiempo récord</h2>
+          <p class="section__subtitle">API REST documentaday soporte técnico dedicado.</p>
+        </div>
+
+        <div class="integration__grid">
+          <div class="integration__steps fade-up">
+
+            <div class="step">
+              <div class="step__number">01</div>
+              <div>
+                <h3 class="step__title">Integra la API</h3>
+                <p class="step__desc">Conecta SignZen a tu sistema con nuestra API REST en minutos</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__number">02</div>
+              <div>
+                <h3 class="step__title">Configura el flujo</h3>
+                <p class="step__desc">Elige qué pasos de verificación necesitas: documentos, biometría, OTP, firma digital.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__number">03</div>
+              <div>
+                <h3 class="step__title">Escalabilidad inteligente</h3>
+                <p class="step__desc">Gestioná grandes volúmenes de transacciones sin perder rendimiento.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="code-block fade-up">
+            <div class="code-block__chrome" aria-hidden="true">
+              <span class="code-block__dot code-block__dot--red"></span>
+              <span class="code-block__dot code-block__dot--yellow"></span>
+              <span class="code-block__dot code-block__dot--green"></span>
+              <span class="code-block__filename">signzen-integration.ts</span>
+            </div>
+            <pre class="code-block__body"><code>const session = await signzen.identity.create({
+  flowId: "kyc-standard",
+  user: {
+    name: "Juan Pérez",
+    email: "juan@empresa.com",
+  },
+  steps: ["document", "biometric", "otp"],
+});
+
+window.location.href = session.verificationUrl;
+// → https://verify.signzen.io/s/abc123</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formularios Personalizados – SignZen</title>
+  <meta name="description" content="Captura de datos inteligente alineada a su negocio. Formularios dinámicos que se integran automáticamente en el documento final certificado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+  <style>
+    
+    @keyframes floatingBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-badge-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .badge-float-top-right {
+      position: absolute;
+      top: -15px;
+      right: -20px;
+      animation: floatingBadge 3.5s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-bottom-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      animation: floatingBadge 4.2s ease-in-out infinite 0.5s;
+      z-index: 10;
+    }
+
+    
+    .fh-chip-hero-1 { top: -20px !important; right: -30px !important; }
+    .fh-chip-hero-2 { bottom: -10px !important; left: -30px !important; }
+
+    @media (max-width: 768px) {
+      .badge-float-top-right, .fh-chip-hero-1 { right: -5px; top: -10px; }
+      .badge-float-bottom-left, .fh-chip-hero-2 { left: -5px; bottom: -10px; }
+    }
+
+    
+    .fh-mockup { align-items: stretch; gap: .85rem; }
+    .bio-badge--purple i { color: #8b5cf6; }
+
+    
+    .fh-field {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: .55rem .75rem;
+      display: flex; align-items: center; gap: .55rem; font-size: .78rem;
+    }
+    .fh-field i             { color: rgba(255,255,255,.3); font-size: .8rem; flex-shrink: 0; }
+    .fh-field__lbl          { color: rgba(255,255,255,.35); flex: 1; font-size: .72rem; }
+    .fh-field__val          { color: rgba(255,255,255,.75); font-size: .75rem; font-weight: 500; }
+    .fh-field--filled       { border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.08); }
+    .fh-field--filled i     { color: #60a5fa; }
+    .fh-field--filled .fh-field__lbl { color: rgba(255,255,255,.5); }
+    .fh-field--active       { border-color: rgba(59,130,246,.6); background: rgba(59,130,246,.1); }
+    .fh-field--active i     { color: #3b82f6; }
+    .fh-field__cursor {
+      display: inline-block; width: 1.5px; height: 13px;
+      background: #60a5fa; margin-left: 2px;
+      animation: blink .8s ease-in-out infinite; vertical-align: middle;
+    }
+    .fh-field--check        { border-color: rgba(34,197,94,.3); background: rgba(34,197,94,.06); }
+    .fh-field--check i      { color: #22c55e; }
+    .fh-field--check .fh-field__lbl { color: rgba(255,255,255,.55); }
+
+    .fh-radio-group {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: .5rem .75rem;
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .fh-radio-label { font-size: .63rem; color: rgba(255,255,255,.3); text-transform: uppercase; letter-spacing: .07em; }
+    .fh-radio-opt   { display: flex; align-items: center; gap: .4rem; font-size: .72rem; color: rgba(255,255,255,.5); }
+    .fh-radio-dot   {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .fh-radio-dot--active               { border-color: #3b82f6; background: rgba(59,130,246,.2); }
+    .fh-radio-dot--active::after        { content:''; width:5px; height:5px; border-radius:50%; background:#3b82f6; }
+
+    .fh-mockup__progress {
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .67rem; color: rgba(255,255,255,.35);
+    }
+    .fh-mockup__progress-bar  { flex:1; height:3px; background:rgba(255,255,255,.08); border-radius:50px; overflow:hidden; }
+    .fh-mockup__progress-fill { height:100%; border-radius:50px; background:linear-gradient(90deg,#3b82f6,#60a5fa); width:60%; }
+    .fh-mockup__submit {
+      background: rgba(59,130,246,.2); border: 1px solid rgba(59,130,246,.35);
+      border-radius: 10px; padding: .55rem;
+      text-align: center; font-size: .8rem; font-weight: 600; color: #60a5fa;
+    }
+
+    
+    .vis-card {
+      background: #fff; border: 1px solid #e5eaf5; border-radius: 22px;
+      padding: 1.6rem 1.4rem; width: 300px;
+      display: flex; flex-direction: column; align-items: stretch; gap: .85rem;
+      box-shadow: 0 16px 60px rgba(59,130,246,.1), 0 2px 8px rgba(0,0,0,.06);
+    }
+    .vis-card__top-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .09em; color: #9aa5be; }
+
+    
+    .vis1 { animation: fhFloat 4.2s ease-in-out infinite .3s; }
+    .vis1__tabs { display: flex; gap: .35rem; }
+    .vis1__tab { flex: 1; padding: .35rem .3rem; border-radius: 8px; text-align: center; font-size: .63rem; font-weight: 600; border: 1.5px solid; cursor: default; }
+    .vis1__tab--active { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
+    .vis1__tab--idle   { background: #f8fafc; border-color: #e9eef7; color: #94a3b8; }
+    .vis1__field { background: #f8fafc; border: 1px solid #e9eef7; border-radius: 9px; padding: .5rem .7rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; }
+    .vis1__field i { color: #3b82f6; font-size: .75rem; flex-shrink: 0; }
+    .vis1__field__lbl { color: #94a3b8; flex: 1; }
+    .vis1__field__val { color: #1e2636; font-weight: 500; font-size: .72rem; }
+    .vis1__field--filled { border-color: #bfdbfe; background: #eff6ff; }
+    .vis1__field--filled i { color: #3b82f6; }
+    .vis1__field--filled .vis1__field__lbl { color: #60a5fa; }
+    .vis1__field--active { border-color: #3b82f6; background: #eff6ff; }
+    .vis1__field--active i { color: #2563eb; }
+    .vis1__cursor { display: inline-block; width: 1.5px; height: 12px; background: #3b82f6; margin-left: 2px; animation: blink .8s ease-in-out infinite; vertical-align: middle; }
+    .vis1__radio-group { background: #f8fafc; border: 1px solid #e9eef7; border-radius: 9px; padding: .5rem .7rem; display: flex; flex-direction: column; gap: .3rem; }
+    .vis1__radio-lbl { font-size: .62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .07em; }
+    .vis1__radio-opt { display: flex; align-items: center; gap: .4rem; font-size: .72rem; color: #5a6785; }
+    .vis1__radio-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .vis1__radio-dot--on { border-color: #3b82f6; background: rgba(59,130,246,.1); }
+    .vis1__radio-dot--on::after { content:''; width:4px; height:4px; border-radius:50%; background:#3b82f6; }
+    .vis1__progress { display: flex; align-items: center; gap: .5rem; font-size: .67rem; color: #94a3b8; }
+    .vis1__progress-bar  { flex:1; height:3px; background:#f1f5f9; border-radius:50px; overflow:hidden; }
+    .vis1__progress-fill { height:100%; border-radius:50px; background:linear-gradient(90deg,#3b82f6,#60a5fa); width:60%; }
+
+    .vis2 { animation: fhFloat 4.2s ease-in-out infinite .7s; }
+    .vis2__flow { display: flex; flex-direction: column; gap: .5rem; align-items: center; width: 100%; }
+    .vis2__node { width: 100%; display: flex; align-items: center; gap: .6rem; background: #f8fafc; border: 1px solid #e9eef7; border-radius: 10px; padding: .5rem .7rem; font-size: .73rem; }
+    .vis2__node-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: .72rem; flex-shrink: 0; }
+    .vis2__node-icon--blue   { background: #eff6ff; color: #3b82f6; }
+    .vis2__node-icon--purple { background: #faf5ff; color: #8b5cf6; }
+    .vis2__node span   { color: #5a6785; flex: 1; }
+    .vis2__node strong { font-size: .7rem; color: #1e2636; }
+    .vis2__arrow { display: flex; align-items: center; gap: .4rem; font-size: .68rem; color: #94a3b8; }
+    .vis2__arrow-line { flex: 1; height: 1.5px; position: relative; overflow: hidden; background: #e9eef7; }
+    .vis2__arrow-line::after { content: ''; position: absolute; top: 0; left: -50%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, #3b82f6, transparent); animation: dataFlow 1.8s linear infinite; }
+    .vis2__doc { width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: .55rem .75rem; display: flex; flex-direction: column; gap: .3rem; }
+    .vis2__doc-lbl  { font-size: .62rem; color: #16a34a; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+    .vis2__doc-line { height: 5px; border-radius: 3px; background: #bbf7d0; }
+    .vis2__doc-line--s { width: 45%; }
+    .vis2__doc-line--m { width: 70%; }
+    .vis2__doc-line--l { width: 88%; }
+    .vis2__doc-highlight { height: 7px; border-radius: 3px; width: 55%; background: linear-gradient(90deg, #22c55e, #4ade80); animation: highlightPulse 2s ease-in-out infinite; }
+
+    .vis3 { animation: fhFloat 4.2s ease-in-out infinite .5s; }
+    .vis3__fields { display: flex; flex-direction: column; gap: .45rem; width: 100%; }
+    .vis3__field { border-radius: 9px; padding: .5rem .7rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; border: 1.5px solid; }
+    .vis3__field--ok   { background: #f0fdf4; border-color: #86efac; }
+    .vis3__field--err  { background: #fff5f5; border-color: #fca5a5; }
+    .vis3__field--warn { background: #fffbeb; border-color: #fcd34d; }
+    .vis3__field--ok   i { color: #22c55e; }
+    .vis3__field--err  i { color: #ef4444; }
+    .vis3__field--warn i { color: #f59e0b; }
+    .vis3__field span   { flex: 1; color: #5a6785; }
+    .vis3__field strong { font-size: .68rem; }
+    .vis3__field--ok   strong { color: #16a34a; }
+    .vis3__field--err  strong { color: #dc2626; }
+    .vis3__field--warn strong { color: #b45309; }
+    .vis3__msg { border-radius: 9px; padding: .45rem .7rem; font-size: .71rem; display: flex; align-items: center; gap: .45rem; }
+    .vis3__msg--err  { background: #fff5f5; color: #dc2626; border: 1px solid #fca5a5; }
+    .vis3__msg--warn { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .vis3__result { width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: .5rem .75rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; color: #16a34a; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="feature-hero">
+    <div class="feature-hero__dots"></div>
+    <div class="feature-hero__inner">
+      <div class="feature-hero__copy">
+        <a href="../index.html" class="feature-hero__back"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+        <span class="badge badge--outline-white" style="width:fit-content"><span class="badge__dot"></span> Formularios Personalizados</span>
+        <h1 class="feature-hero__title">Captura de datos inteligente alineada a su negocio.</h1>
+        <p class="feature-hero__subtitle">No solo recolectamos firmas; estructuramos la información necesaria para que sus documentos nazcan completos y sin errores.</p>
+        <div class="feature-hero__cta">
+          <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">Solicitar Demo <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="feature-hero__visual">
+        <div style="position:relative;">
+          <div class="fh-mockup">
+            <div class="fh-mockup__label">Formulario de onboarding</div>
+            <div class="fh-field fh-field--filled"><i class="fa-solid fa-user"></i><span class="fh-field__lbl">Nombre completo</span><span class="fh-field__val" id="hero-nombre"></span></div>
+            <div class="fh-field fh-field--filled"><i class="fa-solid fa-envelope"></i><span class="fh-field__lbl">Email corporativo</span><span class="fh-field__val" id="hero-email"></span></div>
+            <div class="fh-field fh-field--active"><i class="fa-solid fa-id-card"></i><span class="fh-field__lbl">DNI</span><span class="fh-field__val"><span id="hero-dni"></span><span class="fh-field__cursor"></span></span></div>
+            <div class="fh-radio-group">
+              <div class="fh-radio-label">Actividad principal</div>
+              <div class="fh-radio-opt"><div class="fh-radio-dot fh-radio-dot--active"></div> Persona física</div>
+              <div class="fh-radio-opt"><div class="fh-radio-dot"></div> Persona jurídica</div>
+            </div>
+            <div class="fh-field fh-field--check"><i class="fa-solid fa-square-check"></i><span class="fh-field__lbl">Acepto términos y condiciones</span></div>
+            <div class="fh-mockup__progress"><span>3/5</span><div class="fh-mockup__progress-bar"><div class="fh-mockup__progress-fill"></div></div><span>60%</span></div>
+            <div class="fh-mockup__submit">Continuar →</div>
+          </div>
+          <div class="fh-chip fh-chip--1 fh-chip-hero-1"><i class="fa-solid fa-sliders"></i> Flujo personalizado</div>
+          <div class="fh-chip fh-chip--2 fh-chip--green fh-chip-hero-2"><i class="fa-solid fa-circle-check"></i> Datos validados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="solucion-stats">
+    <div class="solucion-stats__inner">
+      <div class="solucion-stat"><div class="solucion-stat__value">100%</div><div class="solucion-stat__label">Datos integrados al documento final</div></div>
+      <div class="solucion-stat"><div class="solucion-stat__value">0</div><div class="solucion-stat__label">Errores por carga manual</div></div>
+      <div class="solucion-stat"><div class="solucion-stat__value">-70%</div><div class="solucion-stat__label">Reducción en trámites incompletos</div></div>
+    </div>
+  </div>
+
+  <div id="feature-sections"></div>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="badge badge--brand">Aplicaciones</span>
+        <h2 class="section__title">¿Para qué se usan los formularios?</h2>
+        <p class="section__subtitle">En cualquier proceso donde necesites capturar información estructurada antes de firmar o procesar un documento.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-building"></i></div>
+          <h3 class="card__title">Empresas</h3>
+          <p class="card__desc">Recopilá datos específicos del cliente en el onboarding adaptados a cada producto o servicio, integrándolos al contrato final automáticamente.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3 class="card__title">Cumplimiento</h3>
+          <p class="card__desc">Preguntas de KYC y AML integradas al flujo para cumplir con requisitos regulatorios automáticamente y sin fricción adicional.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-pen-to-square"></i></div>
+          <h3 class="card__title">Contratos</h3>
+          <p class="card__desc">Completá campos variables del contrato antes de que el usuario proceda a firmar, garantizando que el documento esté completo y correcto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucion-quote">
+    <div class="container">
+      <div class="solucion-quote__inner">
+        <span class="solucion-quote__marks">"</span>
+        <blockquote class="solucion-quote__text">Un documento bien nacido no se corrige después. Los formularios son la garantía de que cada dato llega exactamente donde debe estar.</blockquote>
+        <div class="solucion-quote__brand"><img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="solucion-cta">
+        <h2 class="solucion-cta__title">¿Listo para capturar datos sin errores?</h2>
+        <p class="solucion-cta__sub">Implementación en tiempo récord. Sin cambios en tu infraestructura actual.</p>
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/utils.js"></script>
+<script>
+  (function () {
+    var PAGE_MOCK_DATA = { nombre: 'Juan García', email: 'juan@empresa.com', dni: '32.541' };
+    document.getElementById('hero-nombre').textContent = PAGE_MOCK_DATA.nombre;
+    document.getElementById('hero-email').textContent  = PAGE_MOCK_DATA.email;
+    document.getElementById('hero-dni').textContent    = PAGE_MOCK_DATA.dni;
+
+    var FEATURES = [
+      {
+        num: '01', tag: 'Flujos a Medida', bg: 'bio-feature--white', reverse: false,
+        title: 'Formularios dinámicos adaptados<br><span class="accent">a cada industria y proceso.</span>',
+        desc: 'Diseñamos formularios que reflejan exactamente los requerimientos de tu operación: campos condicionales, lógica de ramificación, selección múltiple y texto libre. Cada industria tiene sus particularidades y nuestros formularios se adaptan a ellas sin fricciones.',
+        pills: [{ icon: 'code-branch', label: 'Lógica condicional' }, { icon: 'sliders', label: 'Campos dinámicos' }, { icon: 'industry', label: 'Multi-industria' }, { icon: 'palette', label: 'Branding propio' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis1">
+            <div class="vis-card__top-label">Formulario de Onboarding</div>
+            <div class="vis1__tabs"><div class="vis1__tab vis1__tab--active">Finanzas</div><div class="vis1__tab vis1__tab--idle">RR.HH.</div><div class="vis1__tab vis1__tab--idle">Salud</div></div>
+            <div class="vis1__field vis1__field--filled"><i class="fa-solid fa-user"></i><span class="vis1__field__lbl">Nombre</span><span class="vis1__field__val" id="f1-nombre"></span></div>
+            <div class="vis1__field vis1__field--filled"><i class="fa-solid fa-building"></i><span class="vis1__field__lbl">Empresa</span><span class="vis1__field__val" id="f1-empresa"></span></div>
+            <div class="vis1__field vis1__field--active"><i class="fa-solid fa-dollar-sign"></i><span class="vis1__field__lbl">Monto solicitado</span><span class="vis1__field__val"><span id="f1-monto"></span><span class="vis1__cursor"></span></span></div>
+            <div class="vis1__radio-group"><div class="vis1__radio-lbl">Tipo de crédito</div><div class="vis1__radio-opt"><div class="vis1__radio-dot vis1__radio-dot--on"></div> Personal</div><div class="vis1__radio-opt"><div class="vis1__radio-dot"></div> Pyme</div></div>
+            <div class="vis1__progress"><span>2/4</span><div class="vis1__progress-bar"><div class="vis1__progress-fill"></div></div><span>50%</span></div>
+          </div>
+          <div class="bio-badge bio-badge--blue bio-badge--1 badge-float-top-right"><i class="fa-solid fa-sliders"></i> Flujo personalizado</div>
+          <div class="bio-badge bio-badge--purple bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-code-branch"></i> Lógica condicional</div>
+        </div>`
+      },
+      {
+        num: '02', tag: 'Integración de Datos', bg: 'bio-feature--ice', reverse: true,
+        title: 'Los datos del formulario<br><span class="accent">se inyectan en el documento.</span>',
+        desc: 'La información capturada en el formulario se integra automáticamente en el documento final antes de la firma. Sin copiar, sin pegar, sin errores de transcripción. El documento nace completo, certificado y listo para firmar.',
+        pills: [{ icon: 'file-export', label: 'Auto-inyección' }, { icon: 'ban', label: '0 transcripción manual' }, { icon: 'file-circle-check', label: 'Doc. completo al instante' }, { icon: 'stamp', label: 'Certificado listo' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis2">
+            <div class="vis-card__top-label">Flujo de Datos</div>
+            <div class="vis2__flow">
+              <div class="vis2__node"><div class="vis2__node-icon vis2__node-icon--blue"><i class="fa-solid fa-list-check"></i></div><span>Datos del formulario</span><strong>Capturados ✓</strong></div>
+              <div class="vis2__arrow"><div class="vis2__arrow-line"></div><i class="fa-solid fa-arrow-down" style="color:#94a3b8;font-size:.65rem;"></i><div class="vis2__arrow-line"></div></div>
+              <div class="vis2__node"><div class="vis2__node-icon vis2__node-icon--purple"><i class="fa-solid fa-gears"></i></div><span>Motor de inyección</span><strong>Procesando...</strong></div>
+              <div class="vis2__arrow"><div class="vis2__arrow-line"></div><i class="fa-solid fa-arrow-down" style="color:#94a3b8;font-size:.65rem;"></i><div class="vis2__arrow-line"></div></div>
+              <div class="vis2__doc"><div class="vis2__doc-lbl"><i class="fa-solid fa-file-circle-check" style="margin-right:.3rem"></i>Documento generado</div><div class="vis2__doc-line vis2__doc-line--l"></div><div class="vis2__doc-highlight"></div><div class="vis2__doc-line vis2__doc-line--m"></div><div class="vis2__doc-line vis2__doc-line--s"></div></div>
+            </div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-file-circle-check"></i> Doc. completo</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-bolt"></i> Auto-inyectado</div>
+        </div>`
+      },
+      {
+        num: '03', tag: 'Validación de Campos', bg: 'bio-feature--white', reverse: false,
+        title: 'Guiamos al usuario para que<br><span class="accent">ningún trámite quede incompleto.</span>',
+        desc: 'Reglas de validación en tiempo real que detectan errores, campos vacíos o datos inconsistentes antes de que el usuario avance. Mensajes claros y orientativos que reducen drásticamente los trámites incompletos o rechazados.',
+        pills: [{ icon: 'rotate', label: 'Validación en tiempo real' }, { icon: 'triangle-exclamation', label: 'Alertas intuitivas' }, { icon: 'circle-xmark', label: 'Sin trámites incompletos' }, { icon: 'check-double', label: 'Datos consistentes' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis3">
+            <div class="vis-card__top-label">Validación en Tiempo Real</div>
+            <div class="vis3__fields">
+              <div class="vis3__field vis3__field--ok"><i class="fa-solid fa-circle-check"></i><span>Nombre completo</span><strong>Válido ✓</strong></div>
+              <div class="vis3__field vis3__field--ok"><i class="fa-solid fa-circle-check"></i><span>Email corporativo</span><strong>Válido ✓</strong></div>
+              <div class="vis3__field vis3__field--err"><i class="fa-solid fa-circle-xmark"></i><span>CUIL / CUIT</span><strong>Formato inválido</strong></div>
+              <div class="vis3__field vis3__field--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>Teléfono de contacto</span><strong>Campo vacío</strong></div>
+            </div>
+            <div class="vis3__msg vis3__msg--err"><i class="fa-solid fa-circle-xmark"></i> CUIL debe tener 11 dígitos sin guiones</div>
+            <div class="vis3__msg vis3__msg--warn"><i class="fa-solid fa-triangle-exclamation"></i> Este campo es requerido para continuar</div>
+            <div class="vis3__result"><i class="fa-solid fa-shield-halved"></i> 2 de 4 campos validados</div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-circle-check"></i> Sin errores de carga</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-rotate"></i> Validación en vivo</div>
+        </div>`
+      }
+    ];
+
+    var dividers = '<div class="bio-divider"></div>';
+    document.getElementById('feature-sections').innerHTML =
+            FEATURES.reduce(function (html, cfg, i) {
+              return html + (i > 0 ? dividers : '') + renderFeatureSection(cfg);
+            }, '');
+
+    document.getElementById('f1-nombre').textContent  = PAGE_MOCK_DATA.nombre;
+    document.getElementById('f1-empresa').textContent = 'Acme S.A.';
+    document.getElementById('f1-monto').textContent   = '$150.0';
+  })();
+</script>
+
+</body>
+</html>

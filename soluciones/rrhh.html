@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recursos Humanos – SignZen</title>
+  <meta name="description" content="Gestión digital de recibos de sueldo. El empleado firma en segundos desde cualquier lugar, con validez legal y sin papel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles/soluciones-shared.css" />
+  <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+  <style>
+    
+    @keyframes floatingBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-badge-wrapper {
+      position: relative;
+      display: inline-block; 
+    }
+
+    .badge-float-top-right {
+      position: absolute;
+      top: -15px;
+      right: -20px;
+      animation: floatingBadge 3.5s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-bottom-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      animation: floatingBadge 4.2s ease-in-out infinite 0.5s; 
+      z-index: 10;
+    }
+
+    
+    @media (max-width: 768px) {
+      .badge-float-top-right { right: -5px; top: -10px; }
+      .badge-float-bottom-left { left: -5px; bottom: -10px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="solucion-hero">
+    <div class="solucion-hero__glow-br" aria-hidden="true"></div>
+    <div class="solucion-hero__inner">
+      <nav class="solucion-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Inicio</a>
+        <span class="solucion-hero__breadcrumb-sep">›</span>
+        <a href="../index.html#soluciones">Soluciones</a>
+        <span class="solucion-hero__breadcrumb-sep">›</span>
+        <span class="solucion-hero__breadcrumb-current">Recursos Humanos</span>
+      </nav>
+
+      <span class="badge badge--brand"><span class="badge__dot"></span> Recursos Humanos</span>
+
+      <h1 class="solucion-hero__title_t">Gestión Digital<br>
+        de <span class="accent">Recibos de Sueldo</span></h1>
+      <p class="solucion-hero__highlight">El empleado firma en segundos, desde cualquier lugar</p>
+      <p class="solucion-hero__desc">La distribución y firma de recibos de sueldo suele ser un cuello de botella logístico. Las empresas pierden cientos de horas hombre imprimiendo y persiguiendo firmas físicas, enfrentando riesgos de pérdida de documentos y altos costos de archivo.</p>
+
+      <div class="solucion-hero__ctas">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+          Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="../index.html#funcionalidades" class="btn btn--outline-dark btn--pill">
+          Ver funcionalidades
+        </a>
+      </div>
+
+      <div class="solucion-hero__trust">
+        <span class="solucion-hero__trust-item"><i class="fa-solid fa-circle-check"></i> Validez legal (Ley Firma Digital)</span>
+        <span class="solucion-hero__trust-item"><i class="fa-solid fa-leaf"></i> Operación Cero Papel</span>
+        <span class="solucion-hero__trust-item"><i class="fa-solid fa-bolt"></i> Implementación en 48hs</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="solucion-stats">
+    <div class="solucion-stats__inner">
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">100%</div>
+        <div class="solucion-stat__label">Eliminación de papel en nómina</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">-80%</div>
+        <div class="solucion-stat__label">Reducción de carga administrativa</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">&lt;30seg</div>
+        <div class="solucion-stat__label">Tiempo de firma por colaborador</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="bio-feature bio-feature--white">
+    <div class="bio-feature__inner">
+
+      <div class="bio-feature__copy">
+        <div class="bio-feature__eyebrow">
+          <span class="bio-feature__num">01</span>
+          <span class="bio-feature__tag">El Desafío de RR.HH.</span>
+        </div>
+        <h2 class="bio-feature__title">
+          Basta de perseguir firmas<br>
+          <span class="accent">y archivar carpetas.</span>
+        </h2>
+        <p class="bio-feature__desc">
+          La logística de la firma física genera costos ocultos masivos. SignZen automatiza el ciclo completo, desde la notificación hasta el resguardo digital inalterable.
+        </p>
+        <div class="bio-feature__pills">
+          <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Cientos de horas hombre</span>
+          <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Pérdida documental</span>
+          <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Costos de traslado</span>
+          <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Sin trazabilidad</span>
+        </div>
+      </div>
+
+      <div class="bio-vis">
+        <div class="floating-badge-wrapper">
+          <div style="background:#fff;border:1px solid #e5eaf5;border-radius:22px;padding:1.8rem 1.6rem;width:300px;display:flex;flex-direction:column;gap:1rem;box-shadow:0 16px 60px rgba(59,130,246,.1),0 2px 8px rgba(0,0,0,.06);">
+            <div style="display:flex;align-items:center;gap:.8rem;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:.7rem .9rem;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#fee2e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-print" style="color:#dc2626;font-size:.95rem;"></i>
+              </div>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:#991b1b;">Impresión y Envío</div>
+                <div style="font-size:.7rem;color:#b91c1c;">Logística lenta y costosa</div>
+              </div>
+            </div>
+            <div style="text-align:center;color:#94a3b8;font-size:.8rem;"><i class="fa-solid fa-arrow-down"></i></div>
+            <div style="display:flex;align-items:center;gap:.8rem;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:.7rem .9rem;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#fee2e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-folder-open" style="color:#dc2626;font-size:.95rem;"></i>
+              </div>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:#991b1b;">Archivo Físico</div>
+                <div style="font-size:.7rem;color:#b91c1c;">Riesgo legal y falta de espacio</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.5rem;">
+              <div style="flex:1;height:1px;background:#e5eaf5;"></div>
+              <span style="font-size:.68rem;font-weight:700;color:#3b82f6;white-space:nowrap;">con SignZen</span>
+              <div style="flex:1;height:1px;background:#e5eaf5;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.8rem;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:.7rem .9rem;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-mobile-screen-button" style="color:#16a34a;font-size:.95rem;"></i>
+              </div>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:#15803d;">Recibo Firmado</div>
+                <div style="font-size:.7rem;color:#16a34a;">En segundos y 100% digital</div>
+              </div>
+            </div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right">
+            <i class="fa-solid fa-circle-check"></i> -80% carga administrativa
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--2 badge-float-bottom-left">
+            <i class="fa-solid fa-leaf"></i> Cero papel
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section__header">
+        <span class="badge badge--brand">La Solución con SignZen</span>
+        <h2 class="section__title">Gestión de <span class="accent">Nómina Automática</span></h2>
+        <p class="section__subtitle">Transformamos un proceso tedioso en una experiencia digital fluida para el colaborador.</p>
+      </div>
+      <div class="grid grid--2 solucion-cards">
+        <article class="card solucion-card">
+          <div class="card__icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <h3 class="card__title">Notificación Inmediata</h3>
+          <p class="card__desc">Acceso seguro mediante enlace directo vía e-mail o sistema interno, sin necesidad de instalaciones complejas.</p>
+        </article>
+        <article class="card solucion-card">
+          <div class="card__icon"><i class="fa-solid fa-file-lines"></i></div>
+          <h3 class="card__title">Visor Amigable</h3>
+          <p class="card__desc">Interfaz intuitiva para que el colaborador visualice su liquidación con total claridad antes de firmar.</p>
+        </article>
+        <article class="card solucion-card">
+          <div class="card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 class="card__title">Validez Legal Plena</h3>
+          <p class="card__desc">Captura de evidencias técnicas (IP, geolocalización, sellado de tiempo) cumpliendo estrictamente con la Ley de Firma Digital.</p>
+        </article>
+        <article class="card solucion-card">
+          <div class="card__icon"><i class="fa-solid fa-chart-bar"></i></div>
+          <h3 class="card__title">Seguimiento en Vivo</h3>
+          <p class="card__desc">Panel para RR.HH. con monitoreo de avance, recordatorios automáticos y reportes de cumplimiento instantáneos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__header">
+        <span class="badge badge--brand">Resultados Concretos</span>
+        <h2 class="section__title">Impacto en <span class="accent">el Negocio</span></h2>
+        <p class="section__subtitle">Profesionalizamos el vínculo con el colaborador y optimizamos costos.</p>
+      </div>
+      <div class="grid grid--3">
+        <div class="fin-impacto-card">
+          <div class="fin-impacto-card__icon"><i class="fa-solid fa-piggy-bank"></i></div>
+          <h4 class="fin-impacto-card__title">Ahorro Logístico Total</h4>
+          <p class="fin-impacto-card__desc">Eliminación inmediata de costos de impresión, insumos, traslados y espacio de archivo físico.</p>
+          <span class="fin-impacto-card__metric">Costo Cero Papel</span>
+        </div>
+        <div class="fin-impacto-card fin-impacto-card--featured">
+          <div class="fin-impacto-card__icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h4 class="fin-impacto-card__title">Eficiencia Operativa</h4>
+          <p class="fin-impacto-card__desc">Automatización del ciclo de firma, liberando al equipo de RR.HH. para tareas estratégicas.</p>
+          <span class="fin-impacto-card__metric">-80% Carga Administrativa</span>
+        </div>
+        <div class="fin-impacto-card">
+          <div class="fin-impacto-card__icon"><i class="fa-solid fa-seedling"></i></div>
+          <h4 class="fin-impacto-card__title">Sostenibilidad</h4>
+          <p class="fin-impacto-card__desc">Alineación con las tendencias globales de transformación digital y mejora de la experiencia empleado.</p>
+          <span class="fin-impacto-card__metric">Eco-Friendly</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucion-quote">
+    <div class="container">
+      <div class="solucion-quote__inner">
+        <span class="solucion-quote__marks">"</span>
+        <blockquote class="solucion-quote__text">
+          Digitalizar los recibos de sueldo no es solo un ahorro de costos; es profesionalizar el vínculo con el colaborador y asegurar la disponibilidad de la información ante cualquier requerimiento legal.
+        </blockquote>
+        <div class="solucion-quote__brand">
+          <img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="solucion-cta">
+        <h2 class="solucion-cta__title">Eliminá el papel de tu gestión de nómina</h2>
+        <p class="solucion-cta__sub">Implementación de soluciones en tiempo récord. Sin cambios en tu infraestructura actual.</p>
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+          Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/utils.js"></script>
+</body>
+</html>

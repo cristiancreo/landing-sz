@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría y Trazabilidad – SignZen</title>
+  <meta name="description" content="Evidencia técnica inalterable para cada proceso. Seguimiento en vivo, certificado PDF y registro encriptado que protege ante cualquier controversia legal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+  <style>
+    @keyframes floatingBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-badge-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .badge-float-top-right {
+      position: absolute;
+      top: -15px;
+      right: -20px;
+      animation: floatingBadge 3.5s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-bottom-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      animation: floatingBadge 4.2s ease-in-out infinite 0.5s;
+      z-index: 10;
+    }
+
+    .badge-float-hero-top-right {
+      position: absolute;
+      top: -30px;
+      right: -45px;
+      animation: floatingBadge 3.8s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-hero-bottom-left {
+      position: absolute;
+      bottom: -30px;
+      left: -45px;
+      animation: floatingBadge 4.5s ease-in-out infinite 0.6s;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      .badge-float-top-right { right: -5px; top: -10px; }
+      .badge-float-bottom-left { left: -5px; bottom: -10px; }
+
+      .badge-float-hero-top-right { right: -10px; top: -15px; }
+      .badge-float-hero-bottom-left { left: -10px; bottom: -15px; }
+    }
+
+    .fh-mockup { align-items: stretch; gap: .8rem; width: 320px; }
+    .fh-chip--green i { color: #22c55e; }
+
+    .fh-timeline { display: flex; flex-direction: column; gap: 0; }
+    .fh-trow {
+      display: flex; align-items: center; gap: .65rem;
+      padding: .5rem 0; position: relative;
+    }
+    .fh-trow:not(:last-child)::after {
+      content: ''; position: absolute; left: 8px; top: 100%;
+      width: 1.5px; height: 100%; background: rgba(255,255,255,.08);
+    }
+    .fh-trow__dot {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .55rem; position: relative; z-index: 1;
+    }
+    .fh-trow__dot--done   { background: rgba(34,197,94,.2); color: #22c55e; border: 1.5px solid rgba(34,197,94,.4); }
+    .fh-trow__dot--active { background: rgba(59,130,246,.2); color: #3b82f6; border: 1.5px solid rgba(59,130,246,.5); animation: fhPulse 1.5s ease-in-out infinite; }
+    .fh-trow__body  { flex: 1; }
+    .fh-trow__name  { font-size: .74rem; color: rgba(255,255,255,.7); font-weight: 500; }
+    .fh-trow__meta  { font-size: .62rem; color: rgba(255,255,255,.3); margin-top: .1rem; }
+    .fh-trow__badge { font-size: .6rem; font-weight: 700; padding: .18rem .5rem; border-radius: 50px; }
+    .fh-trow__badge--done { background: rgba(34,197,94,.15); color: #4ade80; border: 1px solid rgba(34,197,94,.25); }
+    .fh-trow__badge--live { background: rgba(59,130,246,.15); color: #60a5fa; border: 1px solid rgba(59,130,246,.3); animation: fhPulse 1.5s ease-in-out infinite; }
+
+    .fh-mockup__hash {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px; padding: .45rem .65rem;
+      font-family: 'Courier New', monospace; font-size: .58rem;
+      color: rgba(59,130,246,.7); letter-spacing: .04em;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .fh-mockup__export {
+      display: flex; align-items: center; justify-content: center; gap: .45rem;
+      background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.3);
+      border-radius: 10px; padding: .55rem;
+      font-size: .78rem; font-weight: 600; color: #60a5fa;
+    }
+
+    .vis-card {
+      background: #fff; border: 1px solid #e5eaf5; border-radius: 22px;
+      padding: 1.6rem 1.4rem; width: 300px;
+      display: flex; flex-direction: column; align-items: stretch; gap: .85rem;
+      box-shadow: 0 16px 60px rgba(59,130,246,.1), 0 2px 8px rgba(0,0,0,.06);
+    }
+    .vis-card__top-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .09em; color: #9aa5be; }
+
+    .vis1 { animation: fhFloat 4.2s ease-in-out infinite .3s; }
+    .vis1__live { display: flex; align-items: center; gap: .45rem; font-size: .72rem; font-weight: 600; color: #16a34a; }
+    .vis1__live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2);
+      animation: livePulse 1.5s ease-in-out infinite;
+    }
+    .vis1__timeline { display: flex; flex-direction: column; gap: 0; }
+    .vis1__trow {
+      display: flex; align-items: flex-start; gap: .55rem;
+      padding: .42rem 0; position: relative;
+    }
+    .vis1__trow:not(:last-child)::after {
+      content: ''; position: absolute; left: 8px; top: 100%;
+      width: 1.5px; height: 100%; background: #e9eef7;
+    }
+    .vis1__dot {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .55rem; position: relative; z-index: 1;
+    }
+    .vis1__dot--done   { background: #dcfce7; color: #16a34a; border: 1.5px solid #86efac; }
+    .vis1__dot--active { background: #eff6ff; color: #3b82f6; border: 1.5px solid #93c5fd; animation: fhPulse 1.5s ease-in-out infinite; }
+    .vis1__dot--wait   { background: #f8fafc; color: #94a3b8; border: 1.5px solid #e9eef7; }
+    .vis1__body { flex: 1; }
+    .vis1__name { font-size: .74rem; color: #1e2636; font-weight: 500; }
+    .vis1__meta { font-size: .62rem; color: #94a3b8; margin-top: .08rem; }
+    .vis1__badge { font-size: .6rem; font-weight: 700; padding: .18rem .5rem; border-radius: 50px; flex-shrink: 0; }
+    .vis1__badge--done { background: #dcfce7; color: #16a34a; }
+    .vis1__badge--live { background: #eff6ff; color: #2563eb; animation: fhPulse 1.5s ease-in-out infinite; }
+    .vis1__badge--wait { background: #f1f5f9; color: #94a3b8; }
+
+    .vis2 { animation: fhFloat 4.2s ease-in-out infinite .7s; }
+    .vis2__pdf {
+      width: 100%; background: linear-gradient(135deg, #f8fafc, #f0f4ff);
+      border: 1.5px solid #c7d7f8; border-radius: 12px;
+      padding: 1rem; display: flex; flex-direction: column; gap: .4rem;
+      position: relative; overflow: hidden;
+    }
+    .vis2__pdf-header {
+      display: flex; align-items: center; gap: .5rem;
+      padding-bottom: .45rem; border-bottom: 1px solid #dde6fb;
+    }
+    .vis2__pdf-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: #fee2e2; color: #dc2626;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; flex-shrink: 0;
+    }
+    .vis2__pdf-title { font-size: .75rem; font-weight: 700; color: #1e2636; }
+    .vis2__pdf-sub   { font-size: .62rem; color: #94a3b8; }
+    .vis2__pdf-rows  { display: flex; flex-direction: column; gap: .3rem; }
+    .vis2__pdf-row   { display: flex; align-items: center; gap: .5rem; font-size: .68rem; }
+    .vis2__pdf-row i           { color: #22c55e; font-size: .65rem; flex-shrink: 0; }
+    .vis2__pdf-row-lbl         { color: #5a6785; flex: 1; }
+    .vis2__pdf-row-val         { color: #1e2636; font-weight: 600; font-size: .65rem; }
+    .vis2__stamp {
+      position: absolute; bottom: 8px; right: 10px;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid rgba(59,130,246,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; color: rgba(59,130,246,.5);
+      animation: stampRotate 20s linear infinite; opacity: .7;
+    }
+    .vis2__hash {
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: .4rem .6rem; font-family: 'Courier New', monospace;
+      font-size: .58rem; color: #3b82f6; letter-spacing: .03em;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .vis2__export-btn {
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px;
+      padding: .5rem; font-size: .75rem; font-weight: 600; color: #2563eb;
+    }
+
+    .vis3 { animation: fhFloat 4.2s ease-in-out infinite .5s; }
+    .vis3__shield {
+      width: 68px; height: 68px; border-radius: 50%; align-self: center;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: #fff;
+      box-shadow: 0 8px 24px rgba(59,130,246,.3);
+      animation: sealGlow 3s ease-in-out infinite;
+    }
+    .vis3__blocks  { display: flex; flex-direction: column; gap: .35rem; width: 100%; }
+    .vis3__block {
+      background: #f8fafc; border: 1px solid #e9eef7; border-radius: 9px;
+      padding: .5rem .7rem; display: flex; align-items: center; gap: .55rem; font-size: .72rem;
+    }
+    .vis3__block-num {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: #eff6ff; color: #2563eb;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem; font-weight: 700; flex-shrink: 0;
+    }
+    .vis3__block-body { flex: 1; }
+    .vis3__block-lbl  { color: #1e2636; font-weight: 500; }
+    .vis3__block-hash { font-family: 'Courier New', monospace; font-size: .58rem; color: #94a3b8; }
+    .vis3__block-icon { color: #22c55e; font-size: .75rem; }
+    .vis3__chain {
+      height: 12px; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .vis3__chain-line  { width: 1.5px; height: 100%; background: #e9eef7; position: absolute; }
+    .vis3__chain-pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: #3b82f6;
+      position: absolute; top: 0; animation: chainPulse 2s ease-in-out infinite;
+    }
+    .vis3__result {
+      width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: .5rem .75rem; display: flex; align-items: center; gap: .5rem;
+      font-size: .73rem; color: #16a34a; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="feature-hero">
+    <div class="feature-hero__dots"></div>
+    <div class="feature-hero__inner">
+
+      <div class="feature-hero__copy">
+        <a href="../index.html" class="feature-hero__back">
+          <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+        </a>
+        <span class="badge badge--outline-white" style="width:fit-content">
+          <span class="badge__dot"></span> Auditoría y Trazabilidad
+        </span>
+        <h1 class="feature-hero__title">Evidencia técnica inalterable para cada proceso.</h1>
+        <p class="feature-hero__subtitle">Transformamos el proceso de firma en un activo auditable que protege a su empresa ante cualquier controversia legal.</p>
+        <div class="feature-hero__cta">
+          <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+            Solicitar Demo <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="feature-hero__visual">
+        <div style="position:relative; display: inline-block;">
+          <div class="fh-mockup">
+            <div class="fh-mockup__label">Expediente de proceso</div>
+            <div class="fh-timeline">
+              <div class="fh-trow">
+                <div class="fh-trow__dot fh-trow__dot--done"><i class="fa-solid fa-check"></i></div>
+                <div class="fh-trow__body">
+                  <div class="fh-trow__name">Inicio de proceso</div>
+                  <div class="fh-trow__meta">10:24:01 · IP <span id="hero-ip"></span> · <span id="hero-ciudad"></span></div>
+                </div>
+                <span class="fh-trow__badge fh-trow__badge--done">Completado</span>
+              </div>
+              <div class="fh-trow">
+                <div class="fh-trow__dot fh-trow__dot--done"><i class="fa-solid fa-check"></i></div>
+                <div class="fh-trow__body">
+                  <div class="fh-trow__name">Formulario KYC</div>
+                  <div class="fh-trow__meta">10:24:18 · Datos validados</div>
+                </div>
+                <span class="fh-trow__badge fh-trow__badge--done">Completado</span>
+              </div>
+              <div class="fh-trow">
+                <div class="fh-trow__dot fh-trow__dot--done"><i class="fa-solid fa-check"></i></div>
+                <div class="fh-trow__body">
+                  <div class="fh-trow__name">Fe de vida biométrica</div>
+                  <div class="fh-trow__meta">10:24:45 · Liveness <span id="hero-liveness"></span></div>
+                </div>
+                <span class="fh-trow__badge fh-trow__badge--done">Completado</span>
+              </div>
+              <div class="fh-trow">
+                <div class="fh-trow__dot fh-trow__dot--active"><i class="fa-solid fa-pen-nib"></i></div>
+                <div class="fh-trow__body">
+                  <div class="fh-trow__name">Firma digital</div>
+                  <div class="fh-trow__meta">10:25:03 · En proceso...</div>
+                </div>
+                <span class="fh-trow__badge fh-trow__badge--live">En vivo</span>
+              </div>
+            </div>
+            <div class="fh-mockup__hash" id="hero-hash"></div>
+            <div class="fh-mockup__export">
+              <i class="fa-solid fa-file-pdf"></i> Exportar expediente PDF
+            </div>
+          </div>
+          <div class="fh-chip fh-chip--1 fh-chip--green badge-float-hero-top-right">
+            <i class="fa-solid fa-circle-check"></i> Registro inalterable
+          </div>
+          <div class="fh-chip fh-chip--2 badge-float-hero-bottom-left">
+            <i class="fa-solid fa-file-shield"></i> Evidencia certificada
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="solucion-stats">
+    <div class="solucion-stats__inner">
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">100%</div>
+        <div class="solucion-stat__label">Trazabilidad de cada acción</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">0%</div>
+        <div class="solucion-stat__label">Posibilidad de alteración del registro</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">1 PDF</div>
+        <div class="solucion-stat__label">Expediente completo por proceso</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feature-sections"></div>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="badge badge--brand">Aplicaciones</span>
+        <h2 class="section__title">¿Para qué se usa la auditoría?</h2>
+        <p class="section__subtitle">En cualquier situación donde necesites probar que un proceso ocurrió, cómo ocurrió y quién participó.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-gavel"></i></div>
+          <h3 class="card__title">Legal</h3>
+          <p class="card__desc">Evidencia digital ante disputas, litigios o reclamos con trazabilidad completa del proceso y validez ante cualquier instancia judicial.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-building-columns"></i></div>
+          <h3 class="card__title">Regulatorio</h3>
+          <p class="card__desc">Cumplí con requisitos de trazabilidad de organismos de control como BCRA, SSN y CNV con evidencia certificada y exportable.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3 class="card__title">Operaciones</h3>
+          <p class="card__desc">Monitoreá el estado de todos los procesos en tiempo real desde el panel de control, identificando cuellos de botella y procesos pendientes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucion-quote">
+    <div class="container">
+      <div class="solucion-quote__inner">
+        <span class="solucion-quote__marks">"</span>
+        <blockquote class="solucion-quote__text">
+          Una firma sin trazabilidad es una promesa sin respaldo. La auditoría transforma cada proceso en evidencia irrefutable.
+        </blockquote>
+        <div class="solucion-quote__brand">
+          <img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="solucion-cta">
+        <h2 class="solucion-cta__title">¿Listo para tener trazabilidad total?</h2>
+        <p class="solucion-cta__sub">Respondé ante cualquier auditoría con evidencia certificada e inalterable desde el primer proceso.</p>
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+          Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/utils.js"></script>
+<script>
+  (function () {
+    var PAGE_MOCK_DATA = {
+      ip:       '186.12.45.3',
+      ciudad:   'Buenos Aires',
+      liveness: '99.2%',
+      hash:     'SHA-256: a3f9b2c1d7e8f4a1b6c3d9e2f7a8b1c4d6e...',
+      hashShort:'SHA-256: a3f9b2c1d7e8f4a1b6c3d9e2f7a8b1c4...',
+      chain:    ['a3f9b2c1d7e8f4...', 'c4d6e8f1a2b3d5...', 'f7a8b1c4d6e9f2...']
+    };
+
+    document.getElementById('hero-ip').textContent      = PAGE_MOCK_DATA.ip;
+    document.getElementById('hero-ciudad').textContent  = PAGE_MOCK_DATA.ciudad;
+    document.getElementById('hero-liveness').textContent= PAGE_MOCK_DATA.liveness;
+    document.getElementById('hero-hash').textContent    = PAGE_MOCK_DATA.hash;
+
+    var FEATURES = [
+      {
+        num: '01', tag: 'Seguimiento en Vivo', bg: 'bio-feature--white', reverse: false,
+        title: 'Estado de cada proceso<br><span class="accent">en tiempo real.</span>',
+        desc: 'Dashboard completo para monitorear el avance de cada operación y las acciones de todos los participantes en tiempo real. Sabé exactamente en qué paso está cada usuario, cuánto tiempo tardó en cada etapa y si hay procesos estancados o pendientes.',
+        pills: [
+          { icon: 'timeline',       label: 'Timeline en vivo' },
+          { icon: 'clock',          label: 'Timestamps exactos' },
+          { icon: 'location-dot',   label: 'Geolocalización' },
+          { icon: 'wifi',           label: 'IP y dispositivo' }
+        ],
+        visualHTML:
+                '<div class="floating-badge-wrapper">' +
+                '<div class="vis-card vis1">' +
+                '<div class="vis-card__top-label">Panel de Seguimiento</div>' +
+                '<div class="vis1__live"><div class="vis1__live-dot"></div> Monitoreo en tiempo real</div>' +
+                '<div class="vis1__timeline">' +
+                '<div class="vis1__trow"><div class="vis1__dot vis1__dot--done"><i class="fa-solid fa-check" style="font-size:.5rem"></i></div><div class="vis1__body"><div class="vis1__name">Inicio de proceso</div><div class="vis1__meta">10:24:01 · IP <span id="f1-ip"></span></div></div><span class="vis1__badge vis1__badge--done">✓</span></div>' +
+                '<div class="vis1__trow"><div class="vis1__dot vis1__dot--done"><i class="fa-solid fa-check" style="font-size:.5rem"></i></div><div class="vis1__body"><div class="vis1__name">Verificación biométrica</div><div class="vis1__meta">10:24:45 · Liveness <span id="f1-liveness"></span></div></div><span class="vis1__badge vis1__badge--done">✓</span></div>' +
+                '<div class="vis1__trow"><div class="vis1__dot vis1__dot--active"><i class="fa-solid fa-pen-nib" style="font-size:.5rem"></i></div><div class="vis1__body"><div class="vis1__name">Firma del contrato</div><div class="vis1__meta">En proceso...</div></div><span class="vis1__badge vis1__badge--live">Vivo</span></div>' +
+                '<div class="vis1__trow"><div class="vis1__dot vis1__dot--wait">4</div><div class="vis1__body"><div class="vis1__name">Certificación PDF</div><div class="vis1__meta">Pendiente</div></div><span class="vis1__badge vis1__badge--wait">—</span></div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-circle-dot"></i> Monitoreo activo</div>' +
+                '<div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-timeline"></i> Trazabilidad total</div>' +
+                '</div>'
+      },
+      {
+        num: '02', tag: 'Certificado de Auditoría', bg: 'bio-feature--ice', reverse: true,
+        title: 'Un PDF con todas las<br><span class="accent">evidencias consolidadas.</span>',
+        desc: 'Al finalizar cada proceso, generamos automáticamente un reporte PDF que consolida todas las evidencias: IP y geolocalización, resultado biométrico, código OTP utilizado, metadatos del dispositivo y sellado de tiempo certificado. Un expediente completo listo para cualquier auditoría.',
+        pills: [
+          { icon: 'file-pdf',          label: 'Reporte PDF' },
+          { icon: 'map-location',      label: 'IP + Geo' },
+          { icon: 'fingerprint',       label: 'Evidencia biométrica' },
+          { icon: 'clock-rotate-left', label: 'Sellado de tiempo' }
+        ],
+        visualHTML:
+                '<div class="floating-badge-wrapper">' +
+                '<div class="vis-card vis2">' +
+                '<div class="vis-card__top-label">Certificado de Auditoría</div>' +
+                '<div class="vis2__pdf">' +
+                '<div class="vis2__pdf-header"><div class="vis2__pdf-icon"><i class="fa-solid fa-file-pdf"></i></div><div><div class="vis2__pdf-title">Expediente #2025-04891</div><div class="vis2__pdf-sub">Generado 19/03/2025 · 10:25:44</div></div></div>' +
+                '<div class="vis2__pdf-rows">' +
+                '<div class="vis2__pdf-row"><i class="fa-solid fa-circle-check"></i><span class="vis2__pdf-row-lbl">IP del firmante</span><span class="vis2__pdf-row-val" id="f2-ip"></span></div>' +
+                '<div class="vis2__pdf-row"><i class="fa-solid fa-circle-check"></i><span class="vis2__pdf-row-lbl">Geolocalización</span><span class="vis2__pdf-row-val"><span id="f2-ciudad"></span>, AR</span></div>' +
+                '<div class="vis2__pdf-row"><i class="fa-solid fa-circle-check"></i><span class="vis2__pdf-row-lbl">Score biométrico</span><span class="vis2__pdf-row-val"><span id="f2-liveness"></span> · Válido</span></div>' +
+                '<div class="vis2__pdf-row"><i class="fa-solid fa-circle-check"></i><span class="vis2__pdf-row-lbl">OTP validado</span><span class="vis2__pdf-row-val">WhatsApp ✓</span></div>' +
+                '<div class="vis2__pdf-row"><i class="fa-solid fa-circle-check"></i><span class="vis2__pdf-row-lbl">Timestamp</span><span class="vis2__pdf-row-val">RFC 3161 ✓</span></div>' +
+                '</div>' +
+                '<div class="vis2__stamp"><i class="fa-solid fa-stamp"></i></div>' +
+                '</div>' +
+                '<div class="vis2__hash" id="f2-hash"></div>' +
+                '<div class="vis2__export-btn"><i class="fa-solid fa-download"></i> Descargar expediente PDF</div>' +
+                '</div>' +
+                '<div class="bio-badge bio-badge--red bio-badge--1 badge-float-top-right"><i class="fa-solid fa-file-pdf"></i> Expediente listo</div>' +
+                '<div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-clock-rotate-left"></i> Sellado RFC 3161</div>' +
+                '</div>'
+      },
+      {
+        num: '03', tag: 'Registro Inalterable', bg: 'bio-feature--white', reverse: false,
+        title: 'Encriptación que garantiza<br><span class="accent">que nada puede ser modificado.</span>',
+        desc: 'Cada evento del proceso queda registrado con su hash SHA-256 y encadenado al anterior, haciendo imposible cualquier modificación retroactiva. La integridad del expediente es verificable matemáticamente, sin necesidad de confiar en nadie.',
+        pills: [
+          { icon: 'lock',           label: 'Hash SHA-256' },
+          { icon: 'link',           label: 'Encadenamiento' },
+          { icon: 'shield-halved',  label: 'Prueba matemática' },
+          { icon: 'eye',            label: 'Verificable' }
+        ],
+        visualHTML:
+                '<div class="floating-badge-wrapper">' +
+                '<div class="vis-card vis3">' +
+                '<div class="vis-card__top-label">Cadena de Evidencia</div>' +
+                '<div class="vis3__shield"><i class="fa-solid fa-lock"></i></div>' +
+                '<div class="vis3__blocks">' +
+                '<div class="vis3__block"><div class="vis3__block-num">01</div><div class="vis3__block-body"><div class="vis3__block-lbl">Inicio de sesión</div><div class="vis3__block-hash" id="f3-h1"></div></div><i class="vis3__block-icon fa-solid fa-circle-check"></i></div>' +
+                '<div class="vis3__chain"><div class="vis3__chain-line"></div><div class="vis3__chain-pulse"></div></div>' +
+                '<div class="vis3__block"><div class="vis3__block-num">02</div><div class="vis3__block-body"><div class="vis3__block-lbl">Biometría validada</div><div class="vis3__block-hash" id="f3-h2"></div></div><i class="vis3__block-icon fa-solid fa-circle-check"></i></div>' +
+                '<div class="vis3__chain"><div class="vis3__chain-line"></div><div class="vis3__chain-pulse" style="animation-delay:.7s"></div></div>' +
+                '<div class="vis3__block"><div class="vis3__block-num">03</div><div class="vis3__block-body"><div class="vis3__block-lbl">Firma aplicada</div><div class="vis3__block-hash" id="f3-h3"></div></div><i class="vis3__block-icon fa-solid fa-circle-check"></i></div>' +
+                '</div>' +
+                '<div class="vis3__result"><i class="fa-solid fa-shield-halved"></i> Cadena íntegra · No modificable</div>' +
+                '</div>' +
+                '<div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-lock"></i> SHA-256 verificado</div>' +
+                '<div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-link"></i> Cadena íntegra</div>' +
+                '</div>'
+      }
+    ];
+
+    var dividers = '<div class="bio-divider"></div>';
+    document.getElementById('feature-sections').innerHTML =
+            FEATURES.reduce(function (html, cfg, i) {
+              return html + (i > 0 ? dividers : '') + renderFeatureSection(cfg);
+            }, '');
+
+    document.getElementById('f1-ip').textContent      = PAGE_MOCK_DATA.ip;
+    document.getElementById('f1-liveness').textContent= PAGE_MOCK_DATA.liveness;
+    document.getElementById('f2-ip').textContent      = PAGE_MOCK_DATA.ip;
+    document.getElementById('f2-ciudad').textContent  = PAGE_MOCK_DATA.ciudad;
+    document.getElementById('f2-liveness').textContent= PAGE_MOCK_DATA.liveness;
+    document.getElementById('f2-hash').textContent    = PAGE_MOCK_DATA.hashShort;
+    document.getElementById('f3-h1').textContent      = PAGE_MOCK_DATA.chain[0];
+    document.getElementById('f3-h2').textContent      = PAGE_MOCK_DATA.chain[1];
+    document.getElementById('f3-h3').textContent      = PAGE_MOCK_DATA.chain[2];
+  })();
+</script>
+
+</body>
+</html>

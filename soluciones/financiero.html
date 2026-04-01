@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sector Financiero – SignZen</title>
+    <meta name="description" content="Onboarding 100% digital y firma electrónica para financieras. Préstamos remotos con validación biométrica y trazabilidad completa." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles/soluciones-shared.css" />
+    <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+    <style>
+        
+        @keyframes floatingBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .floating-badge-wrapper {
+            position: relative;
+            display: inline-block; 
+        }
+
+        .badge-float-top-right {
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            animation: floatingBadge 3.5s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .badge-float-bottom-left {
+            position: absolute;
+            bottom: -15px;
+            left: -20px;
+            animation: floatingBadge 4.2s ease-in-out infinite 0.5s; 
+            z-index: 10;
+        }
+
+        
+        @media (max-width: 768px) {
+            .badge-float-top-right { right: -5px; top: -10px; }
+            .badge-float-bottom-left { left: -5px; bottom: -10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+    <section class="solucion-hero">
+        <div class="solucion-hero__glow-br" aria-hidden="true"></div>
+        <div class="solucion-hero__inner">
+            <nav class="solucion-hero__breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Inicio</a>
+                <span class="solucion-hero__breadcrumb-sep">›</span>
+                <a href="../index.html#soluciones">Soluciones</a>
+                <span class="solucion-hero__breadcrumb-sep">›</span>
+                <span class="solucion-hero__breadcrumb-current">Sector Financiero</span>
+            </nav>
+
+            <span class="badge badge--brand"><span class="badge__dot"></span> Sector Financiero</span>
+
+            <h1 class="solucion-hero__title_t">Préstamos 100% Digitales <span class="accent">y Remotos</span></h1>
+            <p class="solucion-hero__highlight">Onboarding Seguro y Créditos en Minutos</p>
+            <p class="solucion-hero__desc">En un mercado que exige inmediatez, las financieras necesitan eliminar la presencialidad sin sacrificar la seguridad jurídica. La capacidad de otorgar préstamos a distancia es la ventaja competitiva que define quién crece y quién se queda atrás.</p>
+
+            <div class="solucion-hero__ctas">
+                <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+                    Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="../index.html#funcionalidades" class="btn btn--outline-dark btn--pill">
+                    Ver funcionalidades
+                </a>
+            </div>
+
+            <div class="solucion-hero__trust">
+                <span class="solucion-hero__trust-item"><i class="fa-solid fa-circle-check"></i> Validez legal garantizada</span>
+                <span class="solucion-hero__trust-item"><i class="fa-solid fa-lock"></i> Datos protegidos SSL/TLS</span>
+                <span class="solucion-hero__trust-item"><i class="fa-solid fa-bolt"></i> Implementación en 48hs</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="solucion-stats">
+        <div class="solucion-stats__inner">
+            <div class="solucion-stat">
+                <div class="solucion-stat__value">90%</div>
+                <div class="solucion-stat__label">Reducción en tiempos de aprobación</div>
+            </div>
+            <div class="solucion-stat">
+                <div class="solucion-stat__value">100%</div>
+                <div class="solucion-stat__label">Operaciones remotas y sin papel</div>
+            </div>
+            <div class="solucion-stat">
+                <div class="solucion-stat__value">&lt;2min</div>
+                <div class="solucion-stat__label">Tiempo promedio de onboarding</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="bio-feature bio-feature--white">
+        <div class="bio-feature__inner">
+
+            <div class="bio-feature__copy">
+                <div class="bio-feature__eyebrow">
+                    <span class="bio-feature__num">01</span>
+                    <span class="bio-feature__tag">La Transformación del Crédito</span>
+                </div>
+                <h2 class="bio-feature__title">
+                    El sector financiero necesita velocidad<br>
+                    <span class="accent">sin perder seguridad.</span>
+                </h2>
+                <p class="bio-feature__desc">
+                    En el sector de servicios financieros, la presencialidad y el manejo de legajos en papel son barreras que limitan el crecimiento. Las entidades necesitan transformar procesos complejos en experiencias ágiles, sin descuidar la seguridad jurídica ni la validación de identidad de sus clientes.
+                </p>
+                <div class="bio-feature__pills">
+                    <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Procesos presenciales</span>
+                    <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Legajos en papel</span>
+                    <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Clientes solo locales</span>
+                    <span class="bio-pill"><i class="fa-solid fa-circle-xmark" style="color:#dc2626"></i> Alta carga administrativa</span>
+                </div>
+            </div>
+
+            <div class="bio-vis">
+                <div class="floating-badge-wrapper">
+                    <div style="
+                        background:#fff; border:1px solid #e5eaf5; border-radius:22px;
+                        padding:1.8rem 1.6rem; width:300px;
+                        display:flex; flex-direction:column; gap:1rem;
+                        box-shadow:0 16px 60px rgba(59,130,246,.1), 0 2px 8px rgba(0,0,0,.06);
+                    ">
+                        <div style="display:flex;align-items:center;gap:.8rem;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:.7rem .9rem;">
+                            <div style="width:36px;height:36px;border-radius:50%;background:#fee2e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="fa-solid fa-file-pen" style="color:#dc2626;font-size:.95rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:.78rem;font-weight:700;color:#991b1b;">Formularios en papel</div>
+                                <div style="font-size:.7rem;color:#b91c1c;">Proceso manual y lento</div>
+                            </div>
+                        </div>
+                        <div style="text-align:center;color:#94a3b8;font-size:.8rem;">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:.8rem;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:.7rem .9rem;">
+                            <div style="width:36px;height:36px;border-radius:50%;background:#fee2e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="fa-solid fa-clock" style="color:#dc2626;font-size:.95rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:.78rem;font-weight:700;color:#991b1b;">Días de espera</div>
+                                <div style="font-size:.7rem;color:#b91c1c;">Validación presencial obligatoria</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:.5rem;">
+                            <div style="flex:1;height:1px;background:#e5eaf5;"></div>
+                            <span style="font-size:.68rem;font-weight:700;color:#3b82f6;white-space:nowrap;">con SignZen</span>
+                            <div style="flex:1;height:1px;background:#e5eaf5;"></div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:.8rem;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:.7rem .9rem;">
+                            <div style="width:36px;height:36px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <i class="fa-solid fa-bolt" style="color:#16a34a;font-size:.95rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-size:.78rem;font-weight:700;color:#15803d;">Onboarding digital</div>
+                                <div style="font-size:.7rem;color:#16a34a;">Menos de 2 min, 100% remoto</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right">
+                        <i class="fa-solid fa-circle-check"></i> 90% más rápido
+                    </div>
+                    <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left">
+                        <i class="fa-solid fa-earth-americas"></i> 100% remoto
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section section--ice">
+        <div class="container">
+            <div class="section__header">
+                <span class="badge badge--brand">La Solución con SignZen</span>
+                <h2 class="section__title">Firma Digital con Validación<br>
+                    de <span class="accent">Identidad de Alta Seguridad</span></h2>
+                <p class="section__subtitle">Nuestra solución para financieras integra un ecosistema robusto diseñado para blindar cada operación crediticia.</p>
+            </div>
+            <div class="grid grid--2 solucion-cards">
+                <article class="card solucion-card">
+                    <div class="card__icon"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h3 class="card__title">Onboarding Biométrico</h3>
+                    <p class="card__desc">Validamos la identidad del solicitante mediante selfie en tiempo real y captura de DNI (frente y dorso) con cotejo automático de integridad.</p>
+                </article>
+                <article class="card solucion-card">
+                    <div class="card__icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3 class="card__title">Prueba de Vida y Seguridad</h3>
+                    <p class="card__desc">Incorporamos mecanismos de "Fe de Vida" para asegurar que el proceso es realizado por una persona física presente, evitando suplantaciones de identidad.</p>
+                </article>
+                <article class="card solucion-card">
+                    <div class="card__icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <h3 class="card__title">Doble Factor de Autenticación</h3>
+                    <p class="card__desc">Reforzamos la voluntad de firma mediante el envío de códigos OTP vía WhatsApp, vinculando el número de línea del solicitante a la operación.</p>
+                </article>
+                <article class="card solucion-card">
+                    <div class="card__icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3 class="card__title">Evidencia Pericial Digital</h3>
+                    <p class="card__desc">Capturamos metadatos críticos como geolocalización, velocidad y presión del trazo, consolidando todo en un documento de auditoría PDF con trazabilidad completa.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--white">
+        <div class="container">
+            <div class="section__header">
+                <span class="badge badge--brand">Resultados Concretos</span>
+                <h2 class="section__title">Impacto en <span class="accent">el Negocio</span></h2>
+                <p class="section__subtitle">Transformamos métricas críticas de tu operación crediticia.</p>
+            </div>
+            <div class="grid grid--3">
+                <div class="fin-impacto-card">
+                    <div class="fin-impacto-card__icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h4 class="fin-impacto-card__title">Expansión Geográfica</h4>
+                    <p class="fin-impacto-card__desc">Permití que tus clientes soliciten y firmen legajos, anexos y solicitudes de asociación desde cualquier punto del país, 100% de manera remota.</p>
+                    <span class="fin-impacto-card__metric">100% remoto</span>
+                </div>
+                <div class="fin-impacto-card fin-impacto-card--featured">
+                    <div class="fin-impacto-card__icon"><i class="fa-solid fa-lock"></i></div>
+                    <h4 class="fin-impacto-card__title">Integridad y Confidencialidad</h4>
+                    <p class="fin-impacto-card__desc">Procesos certificados bajo protocolos HTTPS (SSL/TLS) que aseguran la inalterabilidad de los datos del tomador del préstamo.</p>
+                    <span class="fin-impacto-card__metric">SSL/TLS</span>
+                </div>
+                <div class="fin-impacto-card">
+                    <div class="fin-impacto-card__icon"><i class="fa-solid fa-gears"></i></div>
+                    <h4 class="fin-impacto-card__title">Eficiencia Administrativa</h4>
+                    <p class="fin-impacto-card__desc">Automatización de la ingesta de documentos y partición inteligente de legajos para una organización interna impecable.</p>
+                    <span class="fin-impacto-card__metric">-80% carga</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solucion-quote">
+        <div class="container">
+            <div class="solucion-quote__inner">
+                <span class="solucion-quote__marks">"</span>
+                <blockquote class="solucion-quote__text">
+                    Una infraestructura digital sólida que garantiza que los procesos de aprobación sean confiables, inalterables y cumplan con los más altos estándares de control informático.
+                </blockquote>
+                <div class="solucion-quote__brand">
+                    <img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--ice">
+        <div class="container">
+            <div class="solucion-cta">
+                <h2 class="solucion-cta__title">¿Listo para digitalizar tu cartera de créditos?</h2>
+                <p class="solucion-cta__sub">Implementación de soluciones en tiempo récord. Sin cambios en tu infraestructura actual.</p>
+                <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+                    Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/utils.js"></script>
+</body>
+</html>

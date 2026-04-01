@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignZen – Firma digital inteligente para su empresa</title>
+  <meta name="description" content="SignZen combina verificación biométrica, firma digital y prevención de fraude en un solo flujo. Onboarding en menos de 10 segundos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+        <img src="img/SignZen Blanco.png" alt="SignZen" style="height:36px;width:auto;" />
+      </a>
+
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <div class="navbar__dropdown">
+          <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+          <div class="navbar__dropdown-menu">
+            <a href="funcionalidades/biometria.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Verificación Biométrica</span>
+                <span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span>
+              </div>
+            </a>
+            <a href="funcionalidades/documentos.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Verificación de Documentos</span>
+                <span class="navbar__dropdown-desc">OCR y validación externa</span>
+              </div>
+            </a>
+            <a href="funcionalidades/rostros.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Comparación de Rostros</span>
+                <span class="navbar__dropdown-desc">Match biométrico facial</span>
+              </div>
+            </a>
+            <a href="funcionalidades/firma.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Firma Digital</span>
+                <span class="navbar__dropdown-desc">Con validez legal plena</span>
+              </div>
+            </a>
+            <a href="funcionalidades/otp.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Validación OTP</span>
+                <span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span>
+              </div>
+            </a>
+            <a href="funcionalidades/formularios.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Formularios</span>
+                <span class="navbar__dropdown-desc">Personalizados y dinámicos</span>
+              </div>
+            </a>
+            <a href="funcionalidades/auditoria.html" class="navbar__dropdown-item">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Auditoría</span>
+                <span class="navbar__dropdown-desc">Trazabilidad completa</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="navbar__dropdown">
+          <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+          <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+            <span class="navbar__dropdown-header">Por Industria</span>
+            <a href="soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Sector Financiero</span>
+                <span class="navbar__dropdown-desc">Préstamos 100% digitales</span>
+              </div>
+            </a>
+            <a href="soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Industria Automotriz</span>
+                <span class="navbar__dropdown-desc">Suscripción digital de vehículos</span>
+              </div>
+            </a>
+            <a href="soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Capitalización y Ahorro</span>
+                <span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span>
+              </div>
+            </a>
+            <a href="soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Recursos Humanos</span>
+                <span class="navbar__dropdown-desc">Recibos digitales sin papel</span>
+              </div>
+            </a>
+            <a href="soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div>
+              <div class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Industria Farmacéutica</span>
+                <span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <a href="#integracion">Integración</a>
+        <a href="#precios">Precios</a>
+      </nav>
+
+      <div class="navbar__cta">
+        <a href="#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+      </div>
+
+      <button class="navbar__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Navegación móvil">
+        <div class="navbar__mobile-dropdown">
+          <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+            Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+          </button>
+          <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+            <a href="funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+            <a href="funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+            <a href="funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+            <a href="funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+            <a href="funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+            <a href="funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+            <a href="funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+          </div>
+        </div>
+
+        <div class="navbar__mobile-dropdown">
+          <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+            Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+          </button>
+          <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+            <a href="soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+            <a href="soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+            <a href="soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+            <a href="soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+            <a href="soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+          </div>
+        </div>
+
+        <a href="#integracion" class="navbar__mobile-link">Integración</a>
+        <!-- <a href="#precios" class="navbar__mobile-link">Precios</a> -->
+
+        <div class="navbar__mobile-cta">
+          <a href="#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+<section id="inicio" class="hero" aria-label="Sección principal">
+  <div class="hero__blobs" aria-hidden="true">
+    <div class="hero__blob hero__blob--1"></div>
+    <div class="hero__blob hero__blob--2"></div>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__copy fade-up">
+      <span class="badge badge--outline-white">
+        <span class="badge__dot" aria-hidden="true"></span>
+        Verificación de Identidad B2B
+      </span>
+
+      <h1 class="hero__title">
+        Mejoramos la verificación de identidad <span class="brand-light">de sus clientes</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        SignZen es la plataforma que permite a las empresas entender con mayor precisión a sus clientes. Verificación biométrica, firma digital y prevención de fraude en un solo flujo.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#contacto" class="btn btn--primary btn--pill btn--shadow">
+          Solicitar Demo Gratis &nbsp;<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="#funcionalidades" class="btn btn--outline-white btn--pill">
+          Ver Funcionalidades
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__card-wrap" aria-hidden="true">
+      <div class="hero__mockup-scene">
+
+        <!-- Mockup Fe de Vida -->
+        <div class="hero__mockup hero__mockup--liveness float-anim" style="animation-delay:.4s">
+          <div class="hero__mockup-bar">
+            <span class="hero__mockup-dot hero__mockup-dot--red"></span>
+            <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
+            <span class="hero__mockup-dot hero__mockup-dot--green"></span>
+            <span class="hero__mockup-title">Fe de Vida</span>
+          </div>
+          <div class="hero__mockup-body">
+            <div class="hero__mockup-label">Foto Suscriptor</div>
+            <div class="hero__mockup-sublabel">Sácate una selfie</div>
+            <div class="hero__mockup-face-wrap">
+              <div class="hero__mockup-face-oval">
+                <i class="fa-solid fa-user hero__mockup-face-icon"></i>
+                <div class="hero__mockup-face-ring"></div>
+              </div>
+              <p class="hero__mockup-hint">Centra tu rostro</p>
+            </div>
+            <div class="hero__mockup-btn-row">
+              <span class="hero__mockup-pill-btn">Iniciar verificación</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mockup DNI -->
+        <div class="hero__mockup hero__mockup--dni float-anim" style="animation-delay:.8s">
+          <div class="hero__mockup-bar">
+            <span class="hero__mockup-dot hero__mockup-dot--red"></span>
+            <span class="hero__mockup-dot hero__mockup-dot--yellow"></span>
+            <span class="hero__mockup-dot hero__mockup-dot--green"></span>
+            <span class="hero__mockup-title">Frente DNI</span>
+          </div>
+          <div class="hero__mockup-body">
+            <div class="hero__mockup-label">Frente DNI</div>
+            <div class="hero__mockup-sublabel">Sácale foto al frente de tu DNI</div>
+            <div class="hero__mockup-dni-wrap">
+              <i class="fa-solid fa-id-card hero__mockup-dni-icon"></i>
+            </div>
+            <div class="hero__mockup-btn-row">
+              <span class="hero__mockup-pill-btn">Capturar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card principal -->
+        <div class="hero__card float-anim">
+          <div class="hero__card-user">
+            <div class="hero__card-avatar">S</div>
+            <div>
+              <p class="hero__card-name">Suscriptor</p>
+              <p class="hero__card-doc">Proceso de verificación en curso</p>
+            </div>
+          </div>
+          <div class="hero__card-status">
+            <span class="ping-dot">
+              <span class="ping-dot__ring"></span>
+              <span class="ping-dot__core"></span>
+            </span>
+            <div>
+              <p class="hero__card-status-label">Verificación Completada</p>
+              <p class="hero__card-status-time">Hace 2 segundos · 4 pasos</p>
+            </div>
+          </div>
+          <ul class="hero__card-steps">
+            <li><i class="fa-solid fa-circle-check check-icon"></i> Fe de vida validada (biometría facial)</li>
+            <li><i class="fa-solid fa-circle-check check-icon"></i> DNI verificado por OCR + validación externa</li>
+            <li><i class="fa-solid fa-circle-check check-icon"></i> Teléfono validado por OTP WhatsApp</li>
+            <li><i class="fa-solid fa-circle-check check-icon"></i> Firma digital aplicada y certificada</li>
+          </ul>
+          <div class="hero__card-footer">
+            <span class="pulse-dot"></span>
+            <span>Powered by SignZen</span>
+          </div>
+        </div>
+
+        <!-- Badge OTP -->
+        <div class="hero__badge-float hero__badge-float--otp float-anim" style="animation-delay:1.1s">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <div>
+            <p class="hero__badge-float-title">OTP enviado</p>
+            <p class="hero__badge-float-sub">WhatsApp · SMS · Email</p>
+          </div>
+        </div>
+
+        <!-- Badge Firma -->
+        <div class="hero__badge-float hero__badge-float--sign float-anim" style="animation-delay:.2s">
+          <i class="fa-solid fa-pen-nib"></i>
+          <div>
+            <p class="hero__badge-float-title">Firma certificada</p>
+            <p class="hero__badge-float-sub">Validez legal</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funcionalidades" class="section section--white" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="section__header fade-up">
+      <span class="badge badge--brand">Funcionalidades</span>
+      <h2 id="features-heading" class="section__title">Todo lo que su empresa necesita</h2>
+      <p class="section__subtitle">Un amplio catálogo de herramientas de verificación para construir el flujo que se alinee con los requerimientos de su empresa, todo en la misma plataforma.</p>
+    </div>
+
+    <div class="grid grid--3">
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></div>
+        <h3 class="card__title">Verificación Biométrica</h3>
+        <p class="card__desc">Obtenga prueba de vida y verifique la identidad física de sus usuarios mediante algoritmos de biometría facial de vanguardia.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+        <h3 class="card__title">Verificación de Documentos</h3>
+        <p class="card__desc">Verifique la validez, el riesgo de fraude y la propiedad de un documento de identidad mediante procesamiento OCR y validación con servicios externos.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+        <h3 class="card__title">Comparación de Rostros</h3>
+        <p class="card__desc">Compare la selfie del usuario con la foto del DNI utilizando algoritmos de biometría facial para garantizar que la persona es quien dice ser.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
+        <h3 class="card__title">Firma Digital y Electrónica</h3>
+        <p class="card__desc">Gestión y obtención de firmas digitales y electrónicas con validez legal. Permite firmar múltiples documentos enlazados en un mismo proceso.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
+        <h3 class="card__title">Validación OTP</h3>
+        <p class="card__desc">Verifique la propiedad del número de teléfono y el riesgo de fraude mediante códigos de un solo uso por SMS, WhatsApp o Email.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+        <h3 class="card__title">Formularios Personalizados</h3>
+        <p class="card__desc">Construya flujos y formularios alineados con los requerimientos de su empresa. La información se integra directamente en el documento final firmado y certificado.</p>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></div>
+        <h3 class="card__title">Auditoría y Trazabilidad</h3>
+        <p class="card__desc">Seguimiento en vivo del estado de cada proceso. Registro completo de evidencias y acciones de los participantes, exportable como documento PDF de auditoría.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="sectores" class="section section--ice" aria-labelledby="sectors-heading">
+  <div class="container">
+    <div class="section__header fade-up">
+      <span class="badge badge--white">¿Por qué SignZen?</span>
+      <h2 id="sectors-heading" class="section__title">Beneficios reales para su negocio</h2>
+      <p class="section__subtitle">SignZen le da a su empresa las herramientas para operar con mayor seguridad, agilidad y confianza.</p>
+    </div>
+
+    <div class="grid grid--3">
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
+        <h3 class="card__title">Onboarding ágil</h3>
+        <ul class="card__list">
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Incorpore nuevos clientes en segundos</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Flujo 100% digital, sin papel ni presencialidad</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Reducción de fricciones en el proceso de alta</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+        <h3 class="card__title">Seguridad y control</h3>
+        <ul class="card__list">
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Reduce el riesgo de fraude de identidad</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Verificación confiable de identidad de usuarios</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Seguridad en el acceso con funciones de autenticación</li>
+        </ul>
+      </article>
+
+      <article class="card fade-up">
+        <div class="card__icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+        <h3 class="card__title">Flexibilidad operativa</h3>
+        <ul class="card__list">
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Flujos de trabajo adaptables a su empresa</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Auditoría inmediata de todos los procesos</li>
+          <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Implementación de soluciones en tiempo récord</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+    <section id="integracion" class="section section--white" aria-labelledby="integration-heading">
+      <div class="container">
+        <div class="section__header fade-up">
+          <span class="badge badge--brand">Integración</span>
+          <h2 id="integration-heading" class="section__title">Implementación de soluciones en tiempo récord</h2>
+          <p class="section__subtitle">API REST documentada y soporte técnico dedicado.</p>
+        </div>
+
+        <div class="integration__grid">
+          <div class="integration__steps fade-up">
+
+            <div class="step">
+              <div class="step__number">01</div>
+              <div>
+                <h3 class="step__title">Integra la API</h3>
+                <p class="step__desc">Conecta SignZen a tu sistema con nuestra API REST en minutos.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__number">02</div>
+              <div>
+                <h3 class="step__title">Configura el flujo</h3>
+                <p class="step__desc">Elige qué pasos de verificación necesitas: documentos, biometría, OTP, firma digital.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step__number">03</div>
+              <div>
+                <h3 class="step__title">Escalabilidad Inteligente</h3>
+                <p class="step__desc">Gestioná grandes volúmenes de transacciones sin perder rendimiento</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="code-block fade-up">
+            <div class="code-block__chrome" aria-hidden="true">
+              <span class="code-block__dot code-block__dot--red"></span>
+              <span class="code-block__dot code-block__dot--yellow"></span>
+              <span class="code-block__dot code-block__dot--green"></span>
+              <span class="code-block__filename">signzen-integration.ts</span>
+            </div>
+            <pre class="code-block__body"><code>const session = await signzen.identity.create({
+  flowId: "kyc-standard",
+  user: {
+    name: "Juan Pérez",
+    email: "juan@empresa.com",
+  },
+  steps: ["document", "biometric", "otp"],
+});
+
+window.location.href = session.verificationUrl;
+// → https://verify.signzen.io/s/abc123</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="section section--ice" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section__header fade-up">
+          <span class="badge badge--white">Precios</span>
+          <h2 id="pricing-heading" class="section__title">Planes simples y transparentes</h2>
+          <p class="section__subtitle">Sin sorpresas. Pague según su volumen y escale cuando lo necesite.</p>
+        </div>
+
+        <div class="pricing__grid">
+
+          <article class="pricing-card fade-up" aria-label="Plan Básico">
+            <div>
+              <h3 class="pricing-card__name">Básico</h3>
+              <p class="pricing-card__desc">Para empresas que están comenzando su transformación digital.</p>
+            </div>
+            <div class="pricing-card__price-block">
+              <span class="pricing-card__price">$4.90</span>
+              <span class="pricing-card__period">/ firma</span>
+            </div>
+            <ul class="pricing-card__features">
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Verificación de identidad (DNI)</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Firma electrónica simple</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Soporte por email</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Dashboard básico</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Hasta 500 firmas / mes</li>
+            </ul>
+            <a href="#contacto" class="btn btn--primary btn--pill btn--full">Comenzar Ahora</a>
+          </article>
+
+          <article class="pricing-card pricing-card--highlighted fade-up" aria-label="Plan Crecimiento">
+            <div class="pricing-card__badge">
+              <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Más popular
+            </div>
+            <div>
+              <h3 class="pricing-card__name pricing-card__name--white">Crecimiento</h3>
+              <p class="pricing-card__desc pricing-card__desc--white">Para empresas en expansión que necesitan escalar su onboarding.</p>
+            </div>
+            <div class="pricing-card__price-block">
+              <span class="pricing-card__price pricing-card__price--white">$3.50</span>
+              <span class="pricing-card__period pricing-card__period--white">/ firma</span>
+            </div>
+            <ul class="pricing-card__features pricing-card__features--white">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verificación biométrica completa</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Firma digital con validez legal</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> OTP por SMS y WhatsApp</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Flujos personalizables</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Soporte prioritario 24/7</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Webhooks y API avanzada</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Analytics detallado</li>
+            </ul>
+            <a href="#contacto" class="btn btn--white-on-brand btn--pill btn--full">Solicitar Demo</a>
+          </article>
+
+          <article class="pricing-card fade-up" aria-label="Plan Empresarial">
+            <div>
+              <h3 class="pricing-card__name">Empresarial</h3>
+              <p class="pricing-card__desc">Solución a medida para grandes corporaciones y bancos.</p>
+            </div>
+            <div class="pricing-card__price-block">
+              <span class="pricing-card__price">A medida</span>
+            </div>
+            <ul class="pricing-card__features">
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Volumen ilimitado de firmas</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> SLA garantizado 99.9%</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Integración dedicada</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Cumplimiento regulatorio</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> On-premise disponible</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> Account manager propio</li>
+              <li><i class="fa-solid fa-circle-check check-icon" aria-hidden="true"></i> White-label disponible</li>
+            </ul>
+            <a href="#contacto" class="btn btn--primary btn--pill btn--full">Hablar con Ventas</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--navy" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact__grid">
+
+          <div class="contact__copy fade-up">
+            <span class="badge badge--outline-white">Contacto</span>
+            <h2 id="contact-heading" class="contact__title">¿Listo para transformar su onboarding?</h2>
+            <p class="contact__subtitle">Cuéntenos sobre su empresa y un especialista de SignZen le contactará en menos de 24 horas.</p>
+            <div class="contact__badges">
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sin compromiso</span>
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Respuesta en 24h</span>
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Demo personalizada</span>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap fade-up">
+            <div class="contact__success" id="contact-success" hidden aria-live="polite">
+              <i class="fa-solid fa-circle-check contact__success-icon" aria-hidden="true"></i>
+              <p>¡Mensaje enviado! Lo contactaremos pronto.</p>
+            </div>
+
+            <form class="contact__form" id="contact-form" aria-label="Formulario de contacto" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="sr-only">Nombre completo</label>
+                  <input id="name" name="name" type="text" required placeholder="Nombre completo" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="email" class="sr-only">Email corporativo</label>
+                  <input id="email" name="email" type="email" required placeholder="Email corporativo" class="form-input" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="company" class="sr-only">Empresa</label>
+                <input id="company" name="company" type="text" placeholder="Empresa" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="message" class="sr-only">¿En qué podemos ayudarle?</label>
+                <textarea id="message" name="message" rows="4" placeholder="¿En qué podemos ayudarle?" class="form-input form-textarea"></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full btn--submit" id="submit-btn">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span id="submit-label">Enviar mensaje</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+
+      <a href="#" class="footer__logo">
+        <img src="img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" />
+      </a>
+
+      <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+
+      <div class="footer__links">
+        <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+        <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

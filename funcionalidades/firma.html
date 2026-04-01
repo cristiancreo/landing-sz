@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firma Digital y Electrónica – SignZen</title>
+  <meta name="description" content="Legalidad y eficiencia en cada suscripción. Firmas electrónicas y digitales adaptadas a la normativa vigente con plena validez legal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+  <style>
+    
+    @keyframes floatingBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-badge-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .badge-float-top-right {
+      position: absolute;
+      top: -15px;
+      right: -20px;
+      animation: floatingBadge 3.5s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-bottom-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      animation: floatingBadge 4.2s ease-in-out infinite 0.5s;
+      z-index: 10;
+    }
+
+    
+    .fh-chip--top-custom { top: -25px !important; right: -30px !important; }
+    .fh-chip--bottom-custom { bottom: -25px !important; left: -30px !important; }
+
+    @media (max-width: 768px) {
+      .badge-float-top-right, .fh-chip--top-custom { right: -5px; top: -10px; }
+      .badge-float-bottom-left, .fh-chip--bottom-custom { left: -5px; bottom: -10px; }
+    }
+
+    
+    .fh-mockup__dot         { background: #22c55e; }
+    .fh-mockup__status-text { color: #4ade80; }
+    .fh-chip--green i       { color: #22c55e; }
+
+    
+    .fh-doc {
+      width: 100%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .fh-doc__line {
+      height: 5px; border-radius: 3px;
+      background: rgba(255,255,255,.12);
+    }
+    .fh-doc__line--s  { width: 55%; }
+    .fh-doc__line--m  { width: 78%; }
+    .fh-doc__line--l  { width: 92%; }
+    .fh-doc__line--xl { width: 100%; }
+    .fh-doc__divider {
+      border: none;
+      border-top: 1px dashed rgba(255,255,255,.15);
+      margin: .35rem 0;
+    }
+    .fh-doc__sig-label {
+      font-size: .58rem; color: rgba(255,255,255,.28);
+      text-transform: uppercase; letter-spacing: .07em;
+    }
+    .fh-doc__sig {
+      font-family: 'Dancing Script', Georgia, cursive;
+      font-size: 1.4rem; color: rgba(59,130,246,.9); letter-spacing: .04em;
+      animation: sigWrite 3s ease-in-out infinite;
+    }
+    .fh-doc__pen { position: relative; height: 20px; overflow: hidden; }
+    .fh-doc__pen-icon {
+      position: absolute; top: 0; left: 0;
+      font-size: .75rem; color: rgba(59,130,246,.8);
+      animation: penMove 3s ease-in-out infinite;
+    }
+    .fh-doc__pen-trail {
+      position: absolute; bottom: 2px; left: 0; height: 1px;
+      background: linear-gradient(90deg, rgba(59,130,246,.6), transparent);
+      animation: trailGrow 3s ease-in-out infinite;
+    }
+    .fh-mockup__stamp {
+      width: 100%; display: flex; align-items: center; gap: .55rem;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.2);
+      border-radius: 10px; padding: .55rem .8rem;
+      font-size: .77rem; color: #4ade80;
+    }
+    .fh-mockup__stamp i { color: #22c55e; }
+
+    
+    .vis-card {
+      background: #fff; border: 1px solid #e5eaf5; border-radius: 22px;
+      padding: 1.6rem 1.4rem; width: 300px;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      box-shadow: 0 16px 60px rgba(59,130,246,.1), 0 2px 8px rgba(0,0,0,.06);
+    }
+    .vis-card__top-label {
+      font-size: .67rem; text-transform: uppercase; letter-spacing: .09em;
+      color: #9aa5be; align-self: flex-start;
+    }
+
+    
+    .vis1 { animation: fhFloat 4.2s ease-in-out infinite .3s; }
+    .vis1__docs { width: 100%; display: flex; flex-direction: column; gap: .45rem; }
+    .vis1__doc {
+      background: #f8fafc; border: 1px solid #e9eef7; border-radius: 10px;
+      padding: .55rem .75rem; display: flex; align-items: center; gap: .6rem;
+    }
+    .vis1__doc-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; flex-shrink: 0;
+    }
+    .vis1__doc-icon--blue  { background: #eff6ff; color: #3b82f6; }
+    .vis1__doc-icon--green { background: #f0fdf4; color: #16a34a; }
+    .vis1__doc-name   { font-size: .75rem; color: #1e2636; font-weight: 500; flex: 1; }
+    .vis1__doc-status { font-size: .65rem; font-weight: 700; padding: .15rem .5rem; border-radius: 50px; }
+    .vis1__doc-status--done { background: #dcfce7; color: #16a34a; }
+    .vis1__doc-status--sign { background: #eff6ff; color: #2563eb; animation: fhPulse 1.5s ease-in-out infinite; }
+    .vis1__doc-status--wait { background: #f1f5f9; color: #94a3b8; }
+    .vis1__sig-area {
+      width: 100%; background: #f8fafc; border: 1px dashed #c7d7f8; border-radius: 10px;
+      padding: .65rem .85rem; position: relative; overflow: hidden;
+    }
+    .vis1__sig-lbl  { font-size: .62rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .07em; }
+    .vis1__sig-text { font-family: Georgia, cursive; font-size: 1.2rem; color: #3b82f6; animation: sigWrite 3s ease-in-out infinite; }
+    .vis1__sig-pen { position: absolute; bottom: 8px; left: 0; font-size: .7rem; color: rgba(59,130,246,.7); animation: penMove 3s ease-in-out infinite; }
+    .vis1__sig-trail { position: absolute; bottom: 10px; left: 0; height: 1px; background: linear-gradient(90deg, rgba(59,130,246,.5), transparent); animation: trailGrow 3s ease-in-out infinite; }
+    .vis1__link-badge { display: flex; align-items: center; gap: .45rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: .45rem .7rem; font-size: .72rem; color: #2563eb; font-weight: 500; width: 100%; }
+
+    .vis2 { animation: fhFloat 4.2s ease-in-out infinite .7s; }
+    .vis2__seal-wrap { position: relative; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+    .vis2__seal { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.3); position: relative; z-index: 1; animation: sealGlow 3s ease-in-out infinite; }
+    .vis2__seal-ring { position: absolute; border-radius: 50%; }
+    .vis2__seal-ring--1 { inset: -8px;  border: 1.5px solid rgba(59,130,246,.2); animation: fhSpin 10s linear infinite; }
+    .vis2__seal-ring--2 { inset: -18px; border: 1px dashed rgba(59,130,246,.12); animation: fhSpin 16s linear infinite reverse; }
+    .vis2__law { width: 100%; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: .6rem .8rem; display: flex; align-items: center; gap: .55rem; }
+    .vis2__law i { color: #3b82f6; font-size: .9rem; flex-shrink: 0; }
+    .vis2__law-text { font-size: .72rem; color: #1e40af; font-weight: 600; }
+    .vis2__law-sub { font-size: .65rem; color: #3b82f6; }
+    .vis2__rows { width: 100%; display: flex; flex-direction: column; gap: .42rem; }
+    .vis2__row { display: flex; align-items: center; gap: .55rem; background: #f8fafc; border: 1px solid #e9eef7; border-radius: 8px; padding: .42rem .65rem; font-size: .73rem; }
+    .vis2__row i { color: #22c55e; flex-shrink: 0; }
+    .vis2__row span { color: #5a6785; flex: 1; }
+    .vis2__row strong { color: #1e2636; font-size: .7rem; }
+
+    .vis3 { animation: fhFloat 4.2s ease-in-out infinite .5s; }
+    .vis3__pen-wrap { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.3); }
+    .vis3__uses { width: 100%; display: flex; flex-direction: column; gap: .42rem; }
+    .vis3__use { display: flex; align-items: center; gap: .55rem; background: #f8fafc; border: 1px solid #e9eef7; border-radius: 10px; padding: .5rem .7rem; font-size: .73rem; }
+    .vis3__use-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: .72rem; flex-shrink: 0; }
+    .vis3__use-icon--blue   { background: #eff6ff; color: #3b82f6; }
+    .vis3__use-icon--green  { background: #f0fdf4; color: #16a34a; }
+    .vis3__use-icon--purple { background: #faf5ff; color: #8b5cf6; }
+    .vis3__use-icon--amber  { background: #fffbeb; color: #d97706; }
+    .vis3__use-icon--red    { background: #fff5f5; color: #ef4444; }
+    .vis3__use span { color: #5a6785; flex: 1; }
+    .vis3__use strong { font-size: .7rem; color: #1e2636; }
+  </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="feature-hero">
+    <div class="feature-hero__dots"></div>
+    <div class="feature-hero__inner">
+
+      <div class="feature-hero__copy">
+        <a href="../index.html" class="feature-hero__back">
+          <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+        </a>
+        <span class="badge badge--outline-white" style="width:fit-content">
+          <span class="badge__dot"></span> Firma Digital y Electrónica
+        </span>
+        <h1 class="feature-hero__title">Legalidad y eficiencia en cada suscripción.</h1>
+        <p class="feature-hero__subtitle">Eliminamos el papel sin sacrificar la validez jurídica. Gestionamos firmas electrónicas y digitales adaptadas a la normativa vigente.</p>
+        <div class="feature-hero__cta">
+          <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+            Solicitar Demo <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="feature-hero__visual">
+        <div style="position:relative;">
+          <div class="fh-mockup">
+            <div class="fh-mockup__label">Contrato digital</div>
+            <div class="fh-doc">
+              <div class="fh-doc__line fh-doc__line--xl"></div>
+              <div class="fh-doc__line fh-doc__line--l"></div>
+              <div class="fh-doc__line fh-doc__line--m"></div>
+              <div class="fh-doc__line fh-doc__line--xl"></div>
+              <div class="fh-doc__line fh-doc__line--s"></div>
+              <hr class="fh-doc__divider" />
+              <div class="fh-doc__sig-label">Firma del suscriptor</div>
+              <div class="fh-doc__pen">
+                <div class="fh-doc__pen-trail"></div>
+                <div class="fh-doc__pen-icon"><i class="fa-solid fa-pen-nib"></i></div>
+              </div>
+              <div class="fh-doc__sig">N. Apellido</div>
+            </div>
+            <div class="fh-mockup__stamp">
+              <i class="fa-solid fa-stamp"></i>
+              Certificado digitalmente · Ley 25.506
+            </div>
+            <div class="fh-mockup__bar-wrap"><div class="fh-mockup__bar"></div></div>
+            <div class="fh-mockup__status">
+              <div class="fh-mockup__dot"></div>
+              <span class="fh-mockup__status-text">Aplicando firma certificada...</span>
+            </div>
+          </div>
+          <div class="fh-chip fh-chip--1 fh-chip--green fh-chip--top-custom">
+            <i class="fa-solid fa-stamp"></i> Validez legal plena
+          </div>
+          <div class="fh-chip fh-chip--2 fh-chip--bottom-custom">
+            <i class="fa-solid fa-link"></i> Multidocumento activo
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="solucion-stats">
+    <div class="solucion-stats__inner">
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">100%</div>
+        <div class="solucion-stat__label">Validez legal garantizada</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">0</div>
+        <div class="solucion-stat__label">Papel utilizado en el proceso</div>
+      </div>
+      <div class="solucion-stat">
+        <div class="solucion-stat__value">-80%</div>
+        <div class="solucion-stat__label">Reducción en tiempos de firma</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feature-sections"></div>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="badge badge--brand">Aplicaciones</span>
+        <h2 class="section__title">¿Quién usa la firma digital de SignZen?</h2>
+        <p class="section__subtitle">Cualquier organización que necesite reemplazar el papel con plena validez jurídica y trazabilidad completa.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-file-contract"></i></div>
+          <h3 class="card__title">Contratos</h3>
+          <p class="card__desc">Cierre de acuerdos comerciales 100% digital con validez legal plena y evidencia pericial completa ante cualquier disputa.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-car"></i></div>
+          <h3 class="card__title">Leasing</h3>
+          <p class="card__desc">Firma de contratos de arrendamiento vehicular sin presencialidad en el concesionario, con identidad verificada del firmante.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-landmark"></i></div>
+          <h3 class="card__title">Banca</h3>
+          <p class="card__desc">Suscripción a productos financieros sin papel ni visita a la sucursal, cumpliendo todos los requisitos regulatorios del BCRA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucion-quote">
+    <div class="container">
+      <div class="solucion-quote__inner">
+        <span class="solucion-quote__marks">"</span>
+        <blockquote class="solucion-quote__text">
+          Una firma digital no es solo un trazo en una pantalla. Es evidencia, es certeza jurídica, es el compromiso de una persona hecho dato inalterable.
+        </blockquote>
+        <div class="solucion-quote__brand">
+          <img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="solucion-cta">
+        <h2 class="solucion-cta__title">¿Listo para cerrar contratos digitalmente?</h2>
+        <p class="solucion-cta__sub">Implementación en tiempo récord. Sin cambios en tu infraestructura actual.</p>
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">
+          Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/utils.js"></script>
+<script>
+  (function () {
+    var FEATURES = [
+      {
+        num: '01', tag: 'Firma Multidocumento', bg: 'bio-feature--white', reverse: false,
+        title: 'Todos los documentos firmados<br><span class="accent">en una única sesión.</span>',
+        desc: 'Optimizamos la experiencia del firmante permitiendo gestionar paquetes de documentos enlazados —contratos, anexos, solicitudes y consentimientos— en un único flujo continuo. Sin repetir pasos, sin múltiples sesiones, sin fricciones.',
+        pills: [
+          { icon: 'link',        label: 'Documentos enlazados' },
+          { icon: 'layer-group', label: 'Paquetes de firma' },
+          { icon: 'bolt',        label: 'Sesión única' },
+          { icon: 'face-smile',  label: 'Sin repetir pasos' }
+        ],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis1">
+            <div class="vis-card__top-label">Paquete de Firma</div>
+            <div class="vis1__docs">
+              <div class="vis1__doc"><div class="vis1__doc-icon vis1__doc-icon--green"><i class="fa-solid fa-circle-check"></i></div><span class="vis1__doc-name">Contrato principal</span><span class="vis1__doc-status vis1__doc-status--done">Firmado ✓</span></div>
+              <div class="vis1__doc"><div class="vis1__doc-icon vis1__doc-icon--blue"><i class="fa-solid fa-pen-nib"></i></div><span class="vis1__doc-name">Anexo de condiciones</span><span class="vis1__doc-status vis1__doc-status--sign">Firmando...</span></div>
+              <div class="vis1__doc"><div class="vis1__doc-icon vis1__doc-icon--blue" style="background:#f8fafc;color:#94a3b8;"><i class="fa-solid fa-clock"></i></div><span class="vis1__doc-name">Solicitud de adhesión</span><span class="vis1__doc-status vis1__doc-status--wait">Pendiente</span></div>
+            </div>
+            <div class="vis1__sig-area">
+              <div class="vis1__sig-lbl">Firma del suscriptor</div>
+              <div class="vis1__sig-trail"></div>
+              <div class="vis1__sig-pen"><i class="fa-solid fa-pen-nib"></i></div>
+              <div class="vis1__sig-text">N. Apellido</div>
+            </div>
+            <div class="vis1__link-badge"><i class="fa-solid fa-link" style="font-size:.75rem;"></i> 3 documentos enlazados · 1 sesión</div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-circle-check"></i> 1 de 3 firmado</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-link"></i> Sesión única activa</div>
+        </div>`
+      },
+      {
+        num: '02', tag: 'Plena Validez Legal', bg: 'bio-feature--ice', reverse: true,
+        title: 'Respaldada por la<br><span class="accent">Ley 25.506 de firma digital.</span>',
+        desc: 'Nuestras firmas otorgan a los documentos digitales la misma fuerza jurídica que una firma manuscrita. Cada operación queda respaldada por la normativa argentina vigente, con evidencia certificada que resiste cualquier auditoría o instancia judicial.',
+        pills: [
+          { icon: 'scale-balanced', label: 'Ley 25.506' },
+          { icon: 'stamp',          label: 'Fuerza manuscrita' },
+          { icon: 'gavel',          label: 'Validez judicial' },
+          { icon: 'file-shield',    label: 'Evidencia certificada' }
+        ],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis2">
+            <div class="vis-card__top-label">Certificación Legal</div>
+            <div class="vis2__seal-wrap">
+              <div class="vis2__seal"><i class="fa-solid fa-stamp"></i></div>
+              <div class="vis2__seal-ring vis2__seal-ring--1"></div>
+              <div class="vis2__seal-ring vis2__seal-ring--2"></div>
+            </div>
+            <div class="vis2__law"><i class="fa-solid fa-scale-balanced"></i><div><div class="vis2__law-text">Ley 25.506 · Argentina</div><div class="vis2__law-sub">Firma Digital con plena validez jurídica</div></div></div>
+            <div class="vis2__rows">
+              <div class="vis2__row"><i class="fa-solid fa-circle-check"></i><span>Equivalencia manuscrita</span><strong>Garantida ✓</strong></div>
+              <div class="vis2__row"><i class="fa-solid fa-circle-check"></i><span>Inalterabilidad del doc.</span><strong>Hash SHA-256 ✓</strong></div>
+              <div class="vis2__row"><i class="fa-solid fa-circle-check"></i><span>Timestamp certificado</span><strong>RFC 3161 ✓</strong></div>
+              <div class="vis2__row"><i class="fa-solid fa-circle-check"></i><span>No repudio jurídico</span><strong>Garantido ✓</strong></div>
+            </div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-scale-balanced"></i> Validez legal plena</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-stamp"></i> Certificado SHA-256</div>
+        </div>`
+      },
+      {
+        num: '03', tag: 'Versatilidad de Uso', bg: 'bio-feature--white', reverse: false,
+        title: 'Aplicable a cualquier<br><span class="accent">proceso que requiera firma.</span>',
+        desc: 'Nuestra solución de firma se adapta a cualquier sector y tipo de documento: contratos comerciales, consentimientos de salud, legajos de RR.HH., pólizas de seguros y más. Un único sistema que cubre todas las necesidades de tu organización.',
+        pills: [
+          { icon: 'file-contract',  label: 'Contratos comerciales' },
+          { icon: 'hospital',       label: 'Consentimientos salud' },
+          { icon: 'users',          label: 'Legajos RR.HH.' },
+          { icon: 'shield-halved',  label: 'Pólizas de seguros' }
+        ],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis3">
+            <div class="vis-card__top-label">Sectores de Aplicación</div>
+            <div class="vis3__pen-wrap"><i class="fa-solid fa-pen-nib"></i></div>
+            <div class="vis3__uses">
+              <div class="vis3__use"><div class="vis3__use-icon vis3__use-icon--blue"><i class="fa-solid fa-landmark"></i></div><span>Contratos financieros</span><strong>✓ Activo</strong></div>
+              <div class="vis3__use"><div class="vis3__use-icon vis3__use-icon--green"><i class="fa-solid fa-hospital"></i></div><span>Consentimientos salud</span><strong>✓ Activo</strong></div>
+              <div class="vis3__use"><div class="vis3__use-icon vis3__use-icon--purple"><i class="fa-solid fa-users"></i></div><span>Legajos RR.HH.</span><strong>✓ Activo</strong></div>
+              <div class="vis3__use"><div class="vis3__use-icon vis3__use-icon--amber"><i class="fa-solid fa-car"></i></div><span>Leasing automotriz</span><strong>✓ Activo</strong></div>
+              <div class="vis3__use"><div class="vis3__use-icon vis3__use-icon--red"><i class="fa-solid fa-flask"></i></div><span>POES farmacéuticos</span><strong>✓ Activo</strong></div>
+            </div>
+          </div>
+          <div class="bio-badge bio-badge--blue bio-badge--1 badge-float-top-right"><i class="fa-solid fa-sliders"></i> Multi-industria</div>
+          <div class="bio-badge bio-badge--green bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-circle-check"></i> 5 sectores cubiertos</div>
+        </div>`
+      }
+    ];
+
+    var dividers = '<div class="bio-divider"></div>';
+    document.getElementById('feature-sections').innerHTML =
+            FEATURES.reduce(function (html, cfg, i) {
+              return html + (i > 0 ? dividers : '') + renderFeatureSection(cfg);
+            }, '');
+  })();
+</script>
+
+</body>
+</html>

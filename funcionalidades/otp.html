@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validación OTP – SignZen</title>
+  <meta name="description" content="Autenticación de doble factor para máxima seguridad. Códigos OTP por WhatsApp, SMS y Email para verificar la propiedad del teléfono." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/funcionalidades-shared.css" />
+
+  <style>
+    
+    @keyframes floatingBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-badge-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .badge-float-top-right {
+      position: absolute;
+      top: -15px;
+      right: -20px;
+      animation: floatingBadge 3.5s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .badge-float-bottom-left {
+      position: absolute;
+      bottom: -15px;
+      left: -20px;
+      animation: floatingBadge 4.2s ease-in-out infinite 0.5s;
+      z-index: 10;
+    }
+
+    
+    @media (max-width: 768px) {
+      .badge-float-top-right { right: -5px; top: -10px; }
+      .badge-float-bottom-left { left: -5px; bottom: -10px; }
+    }
+
+    
+    @keyframes fhProgress {
+      0%   { width: 100%; }
+      80%  { width: 15%;  }
+      100% { width: 100%; }
+    }
+
+    
+    .fh-chip--wa i      { color: #25d366; }
+    .bio-badge--wa i    { color: #25d366; }
+
+    
+    .fh-channels { width: 100%; display: flex; gap: .4rem; }
+    .fh-channel {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: .5rem .3rem;
+      font-size: .62rem; color: rgba(255,255,255,.35);
+    }
+    .fh-channel i { font-size: .95rem; }
+    .fh-channel--active {
+      background: rgba(59,130,246,.15); border-color: rgba(59,130,246,.35); color: #60a5fa;
+    }
+    .fh-channel--whatsapp.fh-channel--active {
+      background: rgba(37,211,102,.12); border-color: rgba(37,211,102,.3); color: #4ade80;
+    }
+    .fh-channel--whatsapp.fh-channel--active i { color: #25d366; }
+
+    
+    .fh-otp { display: flex; gap: .45rem; }
+    .fh-otp__box {
+      width: 36px; height: 42px;
+      background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,.9);
+      font-family: 'Inter', monospace;
+    }
+    .fh-otp__box--filled { background: rgba(59,130,246,.15); border-color: rgba(59,130,246,.4); color: #60a5fa; }
+    .fh-otp__box--active { border-color: rgba(59,130,246,.7); animation: boxPulse 1s ease-in-out infinite; }
+    .fh-otp__box--typing { color: transparent; position: relative; }
+    .fh-otp__box--typing::after {
+      content: ''; position: absolute; width: 2px; height: 60%;
+      background: #60a5fa; animation: blink .8s ease-in-out infinite;
+    }
+    .fh-mockup__timer { font-size: .72rem; color: rgba(255,255,255,.3); }
+    .fh-mockup__timer span { color: #f59e0b; font-weight: 600; }
+
+    
+    .vis-card {
+      background: #fff; border: 1px solid #e5eaf5; border-radius: 22px;
+      padding: 1.6rem 1.4rem; width: 300px;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      box-shadow: 0 16px 60px rgba(59,130,246,.1), 0 2px 8px rgba(0,0,0,.06);
+    }
+    .vis-card__top-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .09em; color: #9aa5be; align-self: flex-start; }
+
+    
+    .vis1 { animation: fhFloat 4.2s ease-in-out infinite .3s; }
+    .vis1__channels { width: 100%; display: flex; flex-direction: column; gap: .45rem; }
+    .vis1__channel { display: flex; align-items: center; gap: .6rem; border-radius: 12px; padding: .6rem .75rem; border: 1.5px solid; position: relative; overflow: hidden; }
+    .vis1__channel--wa  { background: #f0fdf4; border-color: #86efac; }
+    .vis1__channel--sms { background: #eff6ff; border-color: #bfdbfe; }
+    .vis1__channel--em  { background: #faf5ff; border-color: #ddd6fe; }
+    .vis1__ch-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+    .vis1__ch-icon--wa  { background: #dcfce7; color: #25d366; }
+    .vis1__ch-icon--sms { background: #dbeafe; color: #3b82f6; }
+    .vis1__ch-icon--em  { background: #ede9fe; color: #8b5cf6; }
+    .vis1__ch-info { flex: 1; }
+    .vis1__ch-name { font-size: .77rem; font-weight: 600; color: #1e2636; }
+    .vis1__ch-sub  { font-size: .67rem; color: #94a3b8; }
+    .vis1__ch-badge { font-size: .65rem; font-weight: 700; padding: .18rem .55rem; border-radius: 50px; }
+    .vis1__ch-badge--sent    { background: #dcfce7; color: #16a34a; }
+    .vis1__ch-badge--ready   { background: #dbeafe; color: #2563eb; }
+    .vis1__ch-badge--standby { background: #f3f4f6; color: #9ca3af; }
+    .vis1__otp-row { width: 100%; display: flex; gap: .3rem; justify-content: center; }
+    .vis1__otp-box { width: 32px; height: 38px; background: #f0f4ff; border: 1.5px solid #bfdbfe; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: #2563eb; font-family: 'Inter', monospace; }
+    .vis1__otp-box--active { border-color: #3b82f6; animation: boxPulse 1s ease-in-out infinite; }
+
+    .vis2 { animation: fhFloat 4.2s ease-in-out infinite .7s; }
+    .vis2__phone-wrap { position: relative; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; }
+    .vis2__phone { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.3); position: relative; z-index: 1; }
+    .vis2__ring { position: absolute; border-radius: 50%; }
+    .vis2__ring--1 { inset: -8px;  border: 1.5px solid rgba(59,130,246,.2); animation: fhSpin 10s linear infinite; }
+    .vis2__ring--2 { inset: -18px; border: 1px dashed rgba(59,130,246,.12); animation: fhSpin 16s linear infinite reverse; }
+    .vis2__steps { width: 100%; display: flex; flex-direction: column; gap: .42rem; }
+    .vis2__step { display: flex; align-items: center; gap: .55rem; background: #f8fafc; border: 1px solid #e9eef7; border-radius: 8px; padding: .45rem .65rem; font-size: .73rem; }
+    .vis2__step-num { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 700; flex-shrink: 0; }
+    .vis2__step-num--done   { background: #dcfce7; color: #16a34a; }
+    .vis2__step-num--active { background: #eff6ff; color: #2563eb; animation: fhPulse 1.5s ease-in-out infinite; }
+    .vis2__step-num--wait   { background: #f1f5f9; color: #94a3b8; }
+    .vis2__step-lbl { color: #5a6785; }
+    .vis2__step--done   .vis2__step-lbl { color: #16a34a; }
+    .vis2__step--active .vis2__step-lbl { color: #1e2636; font-weight: 600; }
+    .vis2__result { width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: .55rem .8rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; color: #16a34a; font-weight: 600; }
+
+    .vis3 { animation: fhFloat 4.2s ease-in-out infinite .5s; }
+    .vis3__shield { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; box-shadow: 0 8px 24px rgba(59,130,246,.3); animation: sealGlow 3s ease-in-out infinite; }
+    .vis3__threats { width: 100%; display: flex; flex-direction: column; gap: .42rem; }
+    .vis3__threat { display: flex; align-items: center; gap: .55rem; border-radius: 10px; padding: .5rem .7rem; font-size: .73rem; border: 1px solid; }
+    .vis3__threat--blocked { background: #fff5f5; border-color: #fecaca; }
+    .vis3__threat--blocked .vis3__threat-icon  { color: #ef4444; }
+    .vis3__threat--blocked .vis3__threat-lbl   { color: #5a6785; flex: 1; }
+    .vis3__threat--blocked .vis3__threat-badge { font-size: .67rem; font-weight: 700; color: #dc2626; background: #fee2e2; padding: .15rem .5rem; border-radius: 50px; }
+    .vis3__threat--ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .vis3__threat--ok .vis3__threat-icon  { color: #22c55e; }
+    .vis3__threat--ok .vis3__threat-lbl   { color: #5a6785; flex: 1; }
+    .vis3__threat--ok .vis3__threat-badge { font-size: .67rem; font-weight: 700; color: #16a34a; background: #dcfce7; padding: .15rem .5rem; border-radius: 50px; }
+    .vis3__result { width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: .55rem .8rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; color: #16a34a; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<header class="navbar scrolled" id="navbar" role="banner">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+      <img src="../img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+    </a>
+    <nav class="navbar__links" aria-label="Navegación principal">
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Funciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu">
+          <a href="../funcionalidades/biometria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación Biométrica</span><span class="navbar__dropdown-desc">Fe de vida y prueba de identidad</span></div></a>
+          <a href="../funcionalidades/documentos.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Verificación de Documentos</span><span class="navbar__dropdown-desc">OCR y validación externa</span></div></a>
+          <a href="../funcionalidades/rostros.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Comparación de Rostros</span><span class="navbar__dropdown-desc">Match biométrico facial</span></div></a>
+          <a href="../funcionalidades/firma.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Firma Digital</span><span class="navbar__dropdown-desc">Con validez legal plena</span></div></a>
+          <a href="../funcionalidades/otp.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Validación OTP</span><span class="navbar__dropdown-desc">WhatsApp, SMS y Email</span></div></a>
+          <a href="../funcionalidades/formularios.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Formularios</span><span class="navbar__dropdown-desc">Personalizados y dinámicos</span></div></a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__dropdown-item"><div class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Auditoría</span><span class="navbar__dropdown-desc">Trazabilidad completa</span></div></a>
+        </div>
+      </div>
+      <div class="navbar__dropdown">
+        <span class="navbar__dropdown-trigger">Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i></span>
+        <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+          <span class="navbar__dropdown-header">Por Industria</span>
+          <a href="../soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Sector Financiero</span><span class="navbar__dropdown-desc">Préstamos 100% digitales</span></div></a>
+          <a href="../soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Automotriz</span><span class="navbar__dropdown-desc">Suscripción digital de vehículos</span></div></a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Capitalización y Ahorro</span><span class="navbar__dropdown-desc">Alta de suscriptores en minutos</span></div></a>
+          <a href="../soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Recursos Humanos</span><span class="navbar__dropdown-desc">Recibos digitales sin papel</span></div></a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full"><div class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></div><div class="navbar__dropdown-text"><span class="navbar__dropdown-title">Industria Farmacéutica</span><span class="navbar__dropdown-desc">Firma de POES y procesos críticos</span></div></a>
+        </div>
+      </div>
+      <a href="../index.html#integracion">Integración</a>
+      <a href="../index.html#precios">Precios</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="../index.html#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+    </div>
+    <button class="navbar__burger" id="burger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <nav aria-label="Navegación móvil">
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="funciones" aria-expanded="false">
+          Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-funciones">
+          <a href="../funcionalidades/biometria.html" class="navbar__mobile-dropdown-item">Verificación Biométrica</a>
+          <a href="../funcionalidades/documentos.html" class="navbar__mobile-dropdown-item">Verificación de Documentos</a>
+          <a href="../funcionalidades/rostros.html" class="navbar__mobile-dropdown-item">Comparación de Rostros</a>
+          <a href="../funcionalidades/firma.html" class="navbar__mobile-dropdown-item">Firma Digital</a>
+          <a href="../funcionalidades/otp.html" class="navbar__mobile-dropdown-item">Validación OTP</a>
+          <a href="../funcionalidades/formularios.html" class="navbar__mobile-dropdown-item">Formularios</a>
+          <a href="../funcionalidades/auditoria.html" class="navbar__mobile-dropdown-item">Auditoría</a>
+        </div>
+      </div>
+
+      <div class="navbar__mobile-dropdown">
+        <button class="navbar__mobile-dropdown-trigger" data-dropdown="soluciones" aria-expanded="false">
+          Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+        </button>
+        <div class="navbar__mobile-dropdown-menu" id="dropdown-soluciones">
+          <a href="../soluciones/financiero.html" class="navbar__mobile-dropdown-item">Sector Financiero</a>
+          <a href="../soluciones/automotriz.html" class="navbar__mobile-dropdown-item">Industria Automotriz</a>
+          <a href="../soluciones/capitalizacion.html" class="navbar__mobile-dropdown-item">Capitalización y Ahorro</a>
+          <a href="../soluciones/rrhh.html" class="navbar__mobile-dropdown-item">Recursos Humanos</a>
+          <a href="../soluciones/farmaceutica.html" class="navbar__mobile-dropdown-item">Industria Farmacéutica</a>
+        </div>
+      </div>
+
+      <a href="../index.html#integracion" class="navbar__mobile-link">Integración</a>
+
+      <div class="navbar__mobile-cta">
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--full">Solicitar Demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+
+  <section class="feature-hero">
+    <div class="feature-hero__dots"></div>
+    <div class="feature-hero__inner">
+      <div class="feature-hero__copy">
+        <a href="../index.html" class="feature-hero__back"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+        <span class="badge badge--outline-white" style="width:fit-content"><span class="badge__dot"></span> Validación OTP</span>
+        <h1 class="feature-hero__title">Autenticación de doble factor para máxima seguridad.</h1>
+        <p class="feature-hero__subtitle">Reforzamos la propiedad de la identidad mediante la vinculación con canales de comunicación personales y seguros.</p>
+        <div class="feature-hero__cta">
+          <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">Solicitar Demo <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="feature-hero__visual">
+        <div style="position:relative;">
+          <div class="fh-mockup">
+            <div class="fh-mockup__label">Verificación de teléfono</div>
+            <div class="fh-channels">
+              <div class="fh-channel fh-channel--whatsapp fh-channel--active"><i class="fa-brands fa-whatsapp"></i> WhatsApp</div>
+              <div class="fh-channel"><i class="fa-solid fa-comment-sms"></i> SMS</div>
+              <div class="fh-channel"><i class="fa-solid fa-envelope"></i> Email</div>
+            </div>
+            <p class="fh-mockup__hint">Ingresá el código que te enviamos</p>
+            <div class="fh-otp">
+              <div class="fh-otp__box fh-otp__box--filled" id="hero-d1"></div>
+              <div class="fh-otp__box fh-otp__box--filled" id="hero-d2"></div>
+              <div class="fh-otp__box fh-otp__box--filled" id="hero-d3"></div>
+              <div class="fh-otp__box fh-otp__box--filled" id="hero-d4"></div>
+              <div class="fh-otp__box fh-otp__box--active fh-otp__box--typing"></div>
+              <div class="fh-otp__box"></div>
+            </div>
+            <div class="fh-mockup__timer">Expira en <span>4:32</span> min</div>
+            <div class="fh-mockup__bar-wrap"><div class="fh-mockup__bar"></div></div>
+            <div class="fh-mockup__status"><div class="fh-mockup__dot"></div><span class="fh-mockup__status-text">Esperando código...</span></div>
+          </div>
+          <div class="fh-chip fh-chip--1 fh-chip--wa"><i class="fa-brands fa-whatsapp"></i> Código enviado</div>
+          <div class="fh-chip fh-chip--2 fh-chip--green"><i class="fa-solid fa-shield-halved"></i> 2FA activo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="solucion-stats">
+    <div class="solucion-stats__inner">
+      <div class="solucion-stat"><div class="solucion-stat__value">3</div><div class="solucion-stat__label">Canales de entrega disponibles</div></div>
+      <div class="solucion-stat"><div class="solucion-stat__value">&lt;10seg</div><div class="solucion-stat__label">Tiempo de entrega del código</div></div>
+      <div class="solucion-stat"><div class="solucion-stat__value">100%</div><div class="solucion-stat__label">Propiedad del número verificada</div></div>
+    </div>
+  </div>
+
+  <div id="feature-sections"></div>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section__header fade-up">
+        <span class="badge badge--brand">Aplicaciones</span>
+        <h2 class="section__title">¿Cuándo usar la validación OTP?</h2>
+        <p class="section__subtitle">En cualquier punto del flujo donde necesites confirmar que la persona tiene control real sobre su canal de comunicación.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-user-plus"></i></div>
+          <h3 class="card__title">Alta de usuarios</h3>
+          <p class="card__desc">Confirmá el número de teléfono del usuario en el onboarding antes de activar su cuenta y habilitar el flujo de firma.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-key"></i></div>
+          <h3 class="card__title">Doble factor</h3>
+          <p class="card__desc">Segunda capa de seguridad en accesos críticos para proteger cuentas y operaciones sensibles ante cualquier intento de ingreso no autorizado.</p>
+        </article>
+        <article class="card fade-up">
+          <div class="card__icon"><i class="fa-solid fa-file-signature"></i></div>
+          <h3 class="card__title">Firma de contratos</h3>
+          <p class="card__desc">Validación del firmante mediante OTP antes de aplicar la firma digital al documento, añadiendo evidencia de doble factor a la auditoría.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="solucion-quote">
+    <div class="container">
+      <div class="solucion-quote__inner">
+        <span class="solucion-quote__marks">"</span>
+        <blockquote class="solucion-quote__text">Un código en el teléfono del firmante es la prueba más simple y efectiva de que la persona correcta está al otro lado del proceso.</blockquote>
+        <div class="solucion-quote__brand"><img src="../img/SignZen Azul.png" alt="SignZen" class="solucion-quote__logo" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="solucion-cta">
+        <h2 class="solucion-cta__title">¿Listo para verificar teléfonos con OTP?</h2>
+        <p class="solucion-cta__sub">Implementación en tiempo récord. Sin cambios en tu infraestructura actual.</p>
+        <a href="../index.html#contacto" class="btn btn--primary btn--pill btn--shadow">Solicitar Demo Gratis <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <a href="../index.html" class="footer__logo">
+      <img src="../img/SignZen Azul.png" alt="SignZen" class="footer__logo-img" style="filter:brightness(0) invert(1);" />
+    </a>
+    <p class="footer__copy">© 2025 SignZen. Todos los derechos reservados.</p>
+    <div class="footer__links">
+      <a href="https://www.signzen.com.ar" target="_blank" rel="noopener noreferrer">www.signzen.com.ar</a>
+      <a href="mailto:ventas@signzen.com.ar">ventas@signzen.com.ar</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="../js/utils.js"></script>
+<script>
+  (function () {
+    var PAGE_MOCK_DATA = { digits: ['4', '7', '2', '9'] };
+
+    
+    ['hero-d1','hero-d2','hero-d3','hero-d4'].forEach(function (id, i) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = PAGE_MOCK_DATA.digits[i];
+    });
+
+    var FEATURES = [
+      {
+        num: '01', tag: 'Omnicanalidad', bg: 'bio-feature--white', reverse: false,
+        title: 'WhatsApp, SMS o Email:<br><span class="accent">el canal que prefiera tu cliente.</span>',
+        desc: 'Enviamos códigos únicos de un solo uso a través del canal más conveniente para cada usuario. Nos adaptamos a la preferencia del cliente para maximizar la tasa de entrega y minimizar la fricción en el proceso de verificación.',
+        pills: [{ icon: 'comments', label: 'WhatsApp' }, { icon: 'comment-sms', label: 'SMS' }, { icon: 'envelope', label: 'Email' }, { icon: 'bolt', label: 'Entrega &lt;10 seg' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis1">
+            <div class="vis-card__top-label">Canales Disponibles</div>
+            <div class="vis1__channels">
+              <div class="vis1__channel vis1__channel--wa"><div class="vis1__ch-icon vis1__ch-icon--wa"><i class="fa-brands fa-whatsapp"></i></div><div class="vis1__ch-info"><div class="vis1__ch-name">WhatsApp</div><div class="vis1__ch-sub">Mensaje directo al chat</div></div><span class="vis1__ch-badge vis1__ch-badge--sent">Enviado ✓</span></div>
+              <div class="vis1__channel vis1__channel--sms"><div class="vis1__ch-icon vis1__ch-icon--sms"><i class="fa-solid fa-comment-sms"></i></div><div class="vis1__ch-info"><div class="vis1__ch-name">SMS</div><div class="vis1__ch-sub">Mensaje de texto directo</div></div><span class="vis1__ch-badge vis1__ch-badge--ready">Disponible</span></div>
+              <div class="vis1__channel vis1__channel--em"><div class="vis1__ch-icon vis1__ch-icon--em"><i class="fa-solid fa-envelope"></i></div><div class="vis1__ch-info"><div class="vis1__ch-name">Email</div><div class="vis1__ch-sub">Correo electrónico</div></div><span class="vis1__ch-badge vis1__ch-badge--standby">En espera</span></div>
+            </div>
+            <div class="vis1__otp-row">
+              <div class="vis1__otp-box" id="f1-d1"></div><div class="vis1__otp-box" id="f1-d2"></div><div class="vis1__otp-box" id="f1-d3"></div><div class="vis1__otp-box" id="f1-d4"></div><div class="vis1__otp-box vis1__otp-box--active"></div><div class="vis1__otp-box"></div>
+            </div>
+          </div>
+          <div class="bio-badge bio-badge--wa bio-badge--1 badge-float-top-right"><i class="fa-brands fa-whatsapp"></i> Código enviado</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-paper-plane"></i> 3 canales activos</div>
+        </div>`
+      },
+      {
+        num: '02', tag: 'Verificación de Propiedad', bg: 'bio-feature--ice', reverse: true,
+        title: 'Aseguramos que el firmante<br><span class="accent">controla su propio teléfono.</span>',
+        desc: 'El OTP vincula la operación con el número de teléfono o correo del firmante, confirmando que la persona tiene acceso y control real sobre ese canal. Esto añade una capa de certeza que va más allá de la identidad documental.',
+        pills: [{ icon: 'mobile-screen', label: 'Control del teléfono' }, { icon: 'link', label: 'Operación vinculada' }, { icon: 'key', label: 'Código de un solo uso' }, { icon: 'clock', label: 'Expira en minutos' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis2">
+            <div class="vis-card__top-label">Propiedad del Canal</div>
+            <div class="vis2__phone-wrap"><div class="vis2__phone"><i class="fa-solid fa-mobile-screen"></i></div><div class="vis2__ring vis2__ring--1"></div><div class="vis2__ring vis2__ring--2"></div></div>
+            <div class="vis2__steps">
+              <div class="vis2__step vis2__step--done"><div class="vis2__step-num vis2__step-num--done"><i class="fa-solid fa-check" style="font-size:.5rem"></i></div><span class="vis2__step-lbl">Código generado y enviado</span></div>
+              <div class="vis2__step vis2__step--done"><div class="vis2__step-num vis2__step-num--done"><i class="fa-solid fa-check" style="font-size:.5rem"></i></div><span class="vis2__step-lbl">Recibido en el dispositivo</span></div>
+              <div class="vis2__step vis2__step--active"><div class="vis2__step-num vis2__step-num--active">3</div><span class="vis2__step-lbl">Ingresando el código...</span></div>
+              <div class="vis2__step"><div class="vis2__step-num vis2__step-num--wait">4</div><span class="vis2__step-lbl">Propiedad confirmada ✓</span></div>
+            </div>
+            <div class="vis2__result"><i class="fa-solid fa-circle-check"></i> Número vinculado a la operación</div>
+          </div>
+          <div class="bio-badge bio-badge--green bio-badge--1 badge-float-top-right"><i class="fa-solid fa-circle-check"></i> Teléfono verificado</div>
+          <div class="bio-badge bio-badge--blue bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-link"></i> Operación vinculada</div>
+        </div>`
+      },
+      {
+        num: '03', tag: 'Prevención de Fraude', bg: 'bio-feature--white', reverse: false,
+        title: 'Una barrera efectiva contra<br><span class="accent">phishing y accesos no autorizados.</span>',
+        desc: 'El código OTP es la última línea de defensa antes de aplicar la firma. Sin acceso físico al teléfono del firmante, ningún atacante puede completar el proceso. Bloqueamos phishing, accesos no autorizados y cualquier intento de interceptación.',
+        pills: [{ icon: 'fish', label: 'Anti-phishing' }, { icon: 'ban', label: 'Accesos bloqueados' }, { icon: 'shield-halved', label: '2FA robusto' }, { icon: 'hourglass-half', label: 'Código de un uso' }],
+        visualHTML: `
+        <div class="floating-badge-wrapper">
+          <div class="vis-card vis3">
+            <div class="vis-card__top-label">Intentos Bloqueados</div>
+            <div class="vis3__shield"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="vis3__threats">
+              <div class="vis3__threat vis3__threat--blocked"><i class="vis3__threat-icon fa-solid fa-circle-xmark"></i><span class="vis3__threat-lbl">Ataque de phishing</span><span class="vis3__threat-badge">Bloqueado</span></div>
+              <div class="vis3__threat vis3__threat--blocked"><i class="vis3__threat-icon fa-solid fa-circle-xmark"></i><span class="vis3__threat-lbl">Acceso sin dispositivo</span><span class="vis3__threat-badge">Bloqueado</span></div>
+              <div class="vis3__threat vis3__threat--blocked"><i class="vis3__threat-icon fa-solid fa-circle-xmark"></i><span class="vis3__threat-lbl">Código expirado</span><span class="vis3__threat-badge">Inválido</span></div>
+              <div class="vis3__threat vis3__threat--ok"><i class="vis3__threat-icon fa-solid fa-circle-check"></i><span class="vis3__threat-lbl">Código correcto en tiempo</span><span class="vis3__threat-badge">Aprobado ✓</span></div>
+            </div>
+            <div class="vis3__result"><i class="fa-solid fa-shield-halved"></i> Proceso protegido · 0 brechas</div>
+          </div>
+          <div class="bio-badge bio-badge--red bio-badge--1 badge-float-top-right"><i class="fa-solid fa-ban"></i> Phishing bloqueado</div>
+          <div class="bio-badge bio-badge--green bio-badge--2 badge-float-bottom-left"><i class="fa-solid fa-shield-halved"></i> 2FA activo</div>
+        </div>`
+      }
+    ];
+
+    var dividers = '<div class="bio-divider"></div>';
+    document.getElementById('feature-sections').innerHTML =
+            FEATURES.reduce(function (html, cfg, i) {
+              return html + (i > 0 ? dividers : '') + renderFeatureSection(cfg);
+            }, '');
+
+    ['f1-d1','f1-d2','f1-d3','f1-d4'].forEach(function (id, i) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = PAGE_MOCK_DATA.digits[i];
+    });
+  })();
+</script>
+
+</body>
+</html>

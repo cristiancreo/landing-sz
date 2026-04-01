@@ -1,0 +1,111 @@
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" aria-label="Ir al inicio de SignZen">
+        <img src="img/SignZen Azul.png" alt="SignZen" style="height:36px;width:auto;" />
+      </a>
+
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <div class="navbar__dropdown">
+          <a href="#funcionalidades" class="navbar__dropdown-trigger">
+            Funciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+          </a>
+          <div class="navbar__dropdown-menu">
+            <a href="funcionalidades/biometria.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-fingerprint"></i></span>
+              <span>Verificación Biométrica</span>
+            </a>
+            <a href="funcionalidades/documentos.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-id-card"></i></span>
+              <span>Verificación de Documentos</span>
+            </a>
+            <a href="funcionalidades/rostros.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></span>
+              <span>Comparación de Rostros</span>
+            </a>
+            <a href="funcionalidades/firma.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-pen-nib"></i></span>
+              <span>Firma Digital y Electrónica</span>
+            </a>
+
+
+            <a href="funcionalidades/otp.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-mobile-screen"></i></span>
+              <span>Validación OTP</span>
+            </a>
+            <a href="funcionalidades/formularios.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-list-check"></i></span>
+              <span>Formularios Personalizados</span>
+            </a>
+            <a href="funcionalidades/auditoria.html" class="navbar__dropdown-item">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-file-shield"></i></span>
+              <span>Auditoría y Trazabilidad</span>
+            </a>
+          </div>
+        </div>
+        <div class="navbar__dropdown">
+          <a href="#soluciones" class="navbar__dropdown-trigger">
+            Soluciones <i class="fa-solid fa-chevron-down fa-xs"></i>
+          </a>
+          <div class="navbar__dropdown-menu navbar__dropdown-menu--soluciones">
+            <div class="navbar__dropdown-header">Por Industria</div>
+            <a href="soluciones/financiero.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-landmark"></i></span>
+              <span class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Sector Financiero</span>
+                <span class="navbar__dropdown-desc">Préstamos 100% digitales y onboarding remoto</span>
+              </span>
+            </a>
+            <a href="soluciones/automotriz.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-car"></i></span>
+              <span class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Industria Automotriz</span>
+                <span class="navbar__dropdown-desc">Suscripción digital y cierre de ventas en tiempo real</span>
+              </span>
+            </a>
+            <a href="soluciones/capitalizacion.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-chart-line"></i></span>
+              <span class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Capitalización y Ahorro</span>
+                <span class="navbar__dropdown-desc">Alta de suscriptores en una sola sesión digital</span>
+              </span>
+            </a>
+            <a href="soluciones/rrhh.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-users"></i></span>
+              <span class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Recursos Humanos</span>
+                <span class="navbar__dropdown-desc">Firma digital de recibos de sueldo sin papel</span>
+              </span>
+            </a>
+            <a href="soluciones/farmaceutica.html" class="navbar__dropdown-item navbar__dropdown-item--full">
+              <span class="navbar__dropdown-icon"><i class="fa-solid fa-flask"></i></span>
+              <span class="navbar__dropdown-text">
+                <span class="navbar__dropdown-title">Industria Farmacéutica</span>
+                <span class="navbar__dropdown-desc">Validación y firma de procesos críticos con trazabilidad</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a href="#integracion">Integración</a>
+        <a href="#precios">Precios</a>
+      </nav>
+
+      <div class="navbar__cta">
+        <a href="#contacto" class="btn btn--primary btn--sm btn--pill">Solicitar Demo</a>
+      </div>
+
+      <button class="navbar__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Navegación móvil">
+        <a href="#funcionalidades" class="navbar__mobile-link">Funcionalidades</a>
+        <a href="#soluciones"      class="navbar__mobile-link">Soluciones</a>
+        <a href="#integracion"     class="navbar__mobile-link">Integración</a>
+        <a href="#precios"         class="navbar__mobile-link">Precios</a>
+        <a href="#contacto" class="btn btn--primary btn--pill navbar__mobile-cta">Solicitar Demo</a>
+      </nav>
+    </div>
+  </header>
+

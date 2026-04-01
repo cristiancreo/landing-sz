@@ -1,0 +1,51 @@
+    <section id="contacto" class="section section--navy" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact__grid">
+
+          <div class="contact__copy fade-up">
+            <span class="badge badge--outline-white">Contacto</span>
+            <h2 id="contact-heading" class="contact__title">¿Listo para transformar su onboarding?</h2>
+            <p class="contact__subtitle">Cuéntenos sobre su empresa y un especialista de SignZen le contactará en menos de 24 horas.</p>
+            <div class="contact__badges">
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sin compromiso</span>
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Respuesta en 24h</span>
+              <span class="trust-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Demo personalizada</span>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap fade-up">
+            <div class="contact__success" id="contact-success" hidden aria-live="polite">
+              <i class="fa-solid fa-circle-check contact__success-icon" aria-hidden="true"></i>
+              <p>¡Mensaje enviado! Lo contactaremos pronto.</p>
+            </div>
+
+            <form class="contact__form" id="contact-form" aria-label="Formulario de contacto" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="sr-only">Nombre completo</label>
+                  <input id="name" name="name" type="text" required placeholder="Nombre completo" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="email" class="sr-only">Email corporativo</label>
+                  <input id="email" name="email" type="email" required placeholder="Email corporativo" class="form-input" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="company" class="sr-only">Empresa</label>
+                <input id="company" name="company" type="text" placeholder="Empresa" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="message" class="sr-only">¿En qué podemos ayudarle?</label>
+                <textarea id="message" name="message" rows="4" placeholder="¿En qué podemos ayudarle?" class="form-input form-textarea"></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full btn--submit" id="submit-btn">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span id="submit-label">Enviar mensaje</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
